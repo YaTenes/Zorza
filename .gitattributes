@@ -1,0 +1,8 @@
+# Wszystkie pliki tekstowe zapisujemy z końcami linii w stylu Linuksa (LF),
+# żeby na Windowsie i na serwerach GitHuba wyglądały identycznie.
+* text=auto eol=lf
+
+# Pliki binarne – git ma ich nie zmieniać
+*.woff2 binary
+*.png   binary
+*.jpg   binary

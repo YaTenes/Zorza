@@ -1,0 +1,21 @@
+# --- Surowe pobrane dane (duże, zawsze można pobrać ponownie) ---
+data/raw/*
+!data/raw/.gitkeep
+
+# --- Python: pliki tymczasowe ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Ustawienia lokalne i sekrety (nigdy do repozytorium) ---
+.env
+.claude/settings.local.json
+
+# --- Śmieci systemowe i edytorów ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
