@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Czy kosmos dotrzymał słowa? – trafność prognoz zorzy i burz magnetycznych</title>
+  <meta name="description" content="Porównujemy prognozy aktywności geomagnetycznej (indeks Kp) NOAA z pomiarami GFZ Potsdam. Zorza miała być. Czy była?">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="hero wrap">
+    <p class="eyebrow">Czy kosmos dotrzymał słowa?</p>
+    <h1>Zorza miała być. <span class="accent">Czy była?</span></h1>
+    <p class="lead">
+      Codziennie amerykańska służba <strong>NOAA</strong> zapowiada, jak mocno pole magnetyczne Ziemi
+      będzie poruszone przez Słońce (indeks <strong>Kp</strong>, od 0 do 9). Sprawdzamy te zapowiedzi
+      z tym, co naprawdę zmierzyło niemieckie centrum <strong>GFZ Potsdam</strong>.
+    </p>
+    <div class="status" id="status">
+      <span><span class="dot" aria-hidden="true"></span>Wczytywanie danych…</span>
+    </div>
+    <p class="notice" id="stale-notice" role="status" hidden></p>
+    <p class="notice" id="sample-notice" hidden></p>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- Sekcja 2: Prognoza kontra rzeczywistość -->
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ostatnie 30 dni</p>
+          <h2 id="timeline-title">Prognoza kontra rzeczywistość</h2>
+          <p class="intro">
+            Fioletowa poświata to zapowiedź NOAA, jasna zielona linia to Kp zmierzony.
+            Dni, w których najwyższy zapowiedziany Kp różnił się od zmierzonego o więcej niż 1, są pomarańczowe.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="legend">
+          <li><span class="swatch glow" aria-hidden="true"></span>Prognoza NOAA (szerokość = typowy błąd)</li>
+          <li><span class="swatch line" aria-hidden="true"></span>Pomiar GFZ</li>
+          <li><span class="swatch bracket" aria-hidden="true"></span>Zakres pomiarów wstępnych</li>
+          <li><span class="swatch miss" aria-hidden="true"></span>Dzień chybiony</li>
+        </ul>
+        <div class="chart" id="timeline-chart"></div>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="timeline-details">Pokaż liczby i źródło</button>
+        <div class="details" id="timeline-details" hidden></div>
+      </div>
+    </section>
+
+    <!-- Sekcja 3: Tarcza trafności -->
+    <section class="section" aria-labelledby="shield-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Każda prognoza to jeden punkt</p>
+          <h2 id="shield-title">Tarcza trafności</h2>
+          <p class="intro">
+            Im wyżej punkt, tym bardziej prognoza <strong>przesadziła</strong>; im niżej, tym bardziej
+            <strong>nie doszacowała</strong>. Zielony pas to „prawie dokładnie” – błąd najwyżej 1 Kp.
+          </p>
+        </div>
+        <div class="toggle" role="group" aria-label="Wyprzedzenie prognozy" id="lead-toggle">
+          <button type="button" data-lead="1" aria-pressed="true">Na dziś</button>
+          <button type="button" data-lead="2" aria-pressed="false">Na jutro</button>
+          <button type="button" data-lead="3" aria-pressed="false">Na pojutrze</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="shield">
+          <div>
+            <ul class="legend">
+              <li><span class="swatch dot-ok" aria-hidden="true"></span>Błąd ≤ 1 Kp</li>
+              <li><span class="swatch dot-miss" aria-hidden="true"></span>Błąd &gt; 1 Kp</li>
+              <li><span class="swatch band" aria-hidden="true"></span>Strefa ±1 Kp</li>
+            </ul>
+            <div class="chart" id="shield-chart"></div>
+          </div>
+          <div class="stats" id="shield-stats" aria-live="polite"></div>
+        </div>
+        <ul class="explain">
+          <li><strong>Trafienie ±1 Kp</strong> – jak często prognoza była „prawie dokładna”.</li>
+          <li><strong>Średni błąd</strong> – o ile średnio prognoza się myli, niezależnie od kierunku.</li>
+          <li><strong>Obciążenie</strong> – czy prognozy systematycznie przesadzają (+) czy nie doszacowują (−).</li>
+        </ul>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="shield-details">Pokaż liczby i źródło</button>
+        <div class="details" id="shield-details" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sekcja 7: Stopka -->
+  <footer class="site-footer">
+    <div class="wrap cols">
+      <div>
+        <h2>Źródła danych</h2>
+        <p>Prognozy: NOAA Space Weather Prediction Center (domena publiczna).</p>
+        <p>Indeks Kp: GFZ Helmholtz Centre for Geosciences, Matzka, J., Bronkalla, O., Tornow, K., Elger, K. and Stolle, C., 2021.
+          Geomagnetic Kp index. V. 1.0. GFZ Data Services,
+          <a href="https://doi.org/10.5880/Kp.0001">https://doi.org/10.5880/Kp.0001</a>, licencja
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>.</p>
+      </div>
+      <div>
+        <h2>O stronie</h2>
+        <p id="footer-updated">Ostatnia aktualizacja danych: –</p>
+        <p>Nie przewidujemy pogody kosmicznej sami – pokazujemy tylko, jak sprawdziły się prognozy NOAA.</p>
+        <p><a href="methodology.html">Metodologia i źródła</a> · <a href="privacy.html">Prywatność</a></p>
+      </div>
+      <div>
+        <h2>Licencje</h2>
+        <p>Wykresy: D3.js (licencja ISC). Czcionki: Inter i Space Grotesk (SIL Open Font License).
+          Wszystkie pliki są serwowane z tego samego serwera – strona nie łączy się z nikim innym.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

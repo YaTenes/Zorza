@@ -1,0 +1,57 @@
+:Product: 10110030three_day_forecast.txt
+:Issued: 2026 Oct 11 0030 UTC
+# Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction Center
+#
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 7 (NOAA Scale
+G3).
+The greatest expected 3 hr Kp for Oct 11-Oct 13 2026 is 5.67 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown Oct 11-Oct 13 2026
+
+             Oct 11       Oct 12       Oct 13
+00-03UT       5.33 (G1)    5.33 (G1)    4.00     
+03-06UT       5.00 (G1)    5.67 (G2)    4.00     
+06-09UT       4.67 (G1)    4.67 (G1)    4.00     
+09-12UT       5.67 (G2)    3.67         3.67     
+12-15UT       5.33 (G1)    3.67         4.00     
+15-18UT       4.67 (G1)    3.33         3.33     
+18-21UT       4.67 (G1)    2.67         3.33     
+21-00UT       4.33         3.33         2.67     
+
+Rationale: G1-G2 (Minor-Moderate) geomagnetic storming conditions are
+expected 11-12 Oct due to the anticipated arrivals of several different
+CMEs with some potential negative polarity coronal hole high speed
+stream influences.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-18 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Oct 11-Oct 13 2026
+
+              Oct 11  Oct 12  Oct 13
+S1 or greater   10%     10%      5%
+
+Rationale: There is a slight chance for S1 (Minor) or greater solar
+radiation storms through 12 Oct, due primarily to the flaring potential
+of Region 4549 and the activity observed off the west limb.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R2 levels were observed over the past 24
+hours. The largest was at Oct 10 2026 1510 UTC.
+
+Radio Blackout Forecast for Oct 11-Oct 13 2026
+
+              Oct 11        Oct 12        Oct 13
+R1-R2           65%           65%           55%
+R3 or greater   15%           15%           10%
+
+Rationale: R1-R2 (Minor-Moderate) radio blackouts are likely, with a
+slight chance for R3 (Strong) or greater events, through 13 Oct, due
+primarily to the flaring potential of Region 4549 and the activity
+observed off the west limb.

@@ -1,6 +1,13 @@
-# --- Surowe pobrane dane (duże, zawsze można pobrać ponownie) ---
+# --- Surowe pobrane dane ---
+# Prognozy NOAA (data/raw/noaa_3day/) TRZYMAMY w repozytorium: są małe (~2 KB na dzień),
+# a archiwum pozwala pobierać tylko 1 plik na minutę – codzienna automatyzacja dobiera tylko nowe.
+# Reszta (duży plik GFZ ~16 MB, próbki z Etapu 1) zostaje tylko na komputerze.
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/noaa_3day/
+
+# Pomiary co 3 h – odtwarzane przy każdym uruchomieniu z pliku GFZ, często się zmieniają
+data/processed/kp_observed.csv
 
 # --- Python: pliki tymczasowe ---
 __pycache__/
@@ -11,7 +18,7 @@ venv/
 
 # --- Ustawienia lokalne i sekrety (nigdy do repozytorium) ---
 .env
-.claude/settings.local.json
+.claude/
 
 # --- Śmieci systemowe i edytorów ---
 Thumbs.db

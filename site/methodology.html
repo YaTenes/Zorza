@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodologia i źródła – Czy kosmos dotrzymał słowa?</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="wrap prose hero" id="main">
+    <p class="eyebrow">Czy kosmos dotrzymał słowa?</p>
+    <h1>Metodologia i źródła</h1>
+    <p class="lead">Jak porównujemy prognozy NOAA z pomiarami – krok po kroku, żeby każdy mógł sprawdzić nasze liczby.</p>
+
+    <h2>Co porównujemy</h2>
+    <p><strong>Indeks Kp</strong> opisuje, jak mocno pole magnetyczne Ziemi jest zaburzone przez wiatr słoneczny – od 0 (spokój)
+      do 9 (bardzo silna burza). Podaje się go dla 3-godzinnych przedziałów czasu (00–03, 03–06 … 21–24 UT).</p>
+    <ul>
+      <li><strong>Prognoza:</strong> „3-Day Forecast” NOAA Space Weather Prediction Center – tabela „NOAA Kp index breakdown”
+        z prognozą Kp na każdy 3-godzinny przedział trzech kolejnych dni. Archiwum: NOAA NCEI.</li>
+      <li><strong>Pomiar:</strong> oficjalny indeks Kp z GFZ Potsdam (plik <code>Kp_ap_since_1932.txt</code>).</li>
+    </ul>
+
+    <h2>Które prognozy liczymy</h2>
+    <p>NOAA wydaje prognozę dwa razy dziennie (00:30 i 12:30 UT). Używamy <strong>wydania z 00:30 UT</strong> – jednego na dzień.</p>
+    <p>Liczymy tylko przedziały, które <strong>zaczynają się po wydaniu prognozy</strong>. W tabeli NOAA przedziały, które już minęły,
+      są wypełnione wartościami zaobserwowanymi, a nie prognozą – ich liczenie sztucznie poprawiałoby wynik. Dlatego z wydania
+      z 00:30 pomijamy przedział 00–03 UT dnia wydania (o 00:30 już trwa).</p>
+    <p>Wyprzedzenie: <strong>„na dziś”</strong> (dzień 1) to dzień wydania, <strong>„na jutro”</strong> (dzień 2) – dzień następny,
+      <strong>„na pojutrze”</strong> (dzień 3) – kolejny.</p>
+
+    <h2>Jedna skala dla prognozy i pomiaru</h2>
+    <p>GFZ podaje Kp w trzecich częściach: <code>5-</code>, <code>5o</code>, <code>5+</code>, zapisanych liczbowo jako
+      4,667 / 5,000 / 5,333. NOAA podaje te same wartości zaokrąglone do dwóch miejsc: 4,67 / 5,00 / 5,33.
+      Pomiar GFZ zaokrąglamy więc do najbliższej 1/3 i do dwóch miejsc po przecinku – obie liczby są na tej samej skali.</p>
+    <p>Najstarsze prognozy NOAA (2022 r.) podawały Kp w liczbach całkowitych (np. „3”). Takie wartości porównujemy bez zmian,
+      ale oznaczamy je w danych, bo zaokrąglenie samo w sobie dodaje do błędu nawet ±1/3 Kp.</p>
+
+    <h2>Progi burz</h2>
+    <ul>
+      <li><strong>Burza (G1 lub silniejsza): Kp ≥ 4,67</strong>. NOAA uznaje za burzę G1 już wartość <code>5-</code> (4,67) –
+        widać to w samych prognozach, gdzie 4,67 ma dopisek „(G1)”. Gdybyśmy liczyli dopiero od 5,00, pominęlibyśmy
+        mniej więcej co trzeci burzowy przedział.</li>
+      <li><strong>Próg zorzy w Polsce: Kp ≥ 5,67</strong> (czyli <code>6-</code>), z tego samego powodu. To <strong>przybliżenie</strong>:
+        Kp to wskaźnik globalny i nie mówi, czy nad konkretnym miastem było widać zorzę – liczą się też zachmurzenie,
+        zanieczyszczenie światłem i pora dnia.</li>
+    </ul>
+
+    <h2>Metryki</h2>
+    <ul>
+      <li><strong>Średni błąd (MAE)</strong> – średnia z |prognoza − pomiar|: o ile średnio prognoza się myli.</li>
+      <li><strong>Obciążenie</strong> – średnia z (prognoza − pomiar): plus znaczy, że prognozy przesadzają, minus – że nie doszacowują.</li>
+      <li><strong>Trafienie ±1 Kp</strong> – odsetek przedziałów, w których prognoza różniła się od pomiaru najwyżej o 1.</li>
+      <li><strong>Przesadzone / niedoszacowane</strong> – odsetek przedziałów, w których prognoza była wyższa / niższa o ponad 1.</li>
+      <li><strong>POD</strong> (prawdopodobieństwo wykrycia) – jaką część prawdziwych burz prognoza zapowiedziała.</li>
+      <li><strong>FAR</strong> (wskaźnik fałszywych alarmów) – jaka część zapowiedzianych burz nie nastąpiła.</li>
+    </ul>
+
+    <h2>Wykresy – co jest pomiarem, a co naszą interpretacją</h2>
+    <ul>
+      <li><strong>Szerokość fioletowej poświaty</strong> w sekcji „Prognoza kontra rzeczywistość” to ± średni błąd prognoz „na dziś”
+        w całym badanym okresie. To <em>nasze przybliżenie</em> niepewności – NOAA nie podaje przedziału niepewności dla Kp.</li>
+      <li>Dla każdego przedziału pokazujemy <strong>najnowszą prognozę</strong> wydaną przed jego początkiem
+        (dla 00–03 UT jest to prognoza „na jutro” z poprzedniego dnia).</li>
+      <li><strong>Dzień chybiony</strong> – najwyższy Kp zapowiedziany na dany dzień różnił się od najwyższego zmierzonego o więcej niż 1.</li>
+      <li>Linie na wykresie łączą środki 3-godzinnych przedziałów – to ułatwia czytanie, ale Kp jest jedną wartością na cały przedział.</li>
+    </ul>
+
+    <h2>Pomiar definitywny i wstępny</h2>
+    <p>GFZ najpierw publikuje wartości <strong>wstępne</strong> (nowcast), a po kilku tygodniach zastępuje je <strong>definitywnymi</strong>.
+      Używamy definitywnych, gdy są dostępne; zakres wartości wstępnych zaznaczamy na wykresie klamrą z podpisem, w dymkach słowem „wstępny”, a w tabelach gwiazdką.</p>
+
+    <h2>Ograniczenia</h2>
+    <ul>
+      <li>Archiwum prognoz NOAA ma luki (m.in. wrzesień–październik 2022, wrzesień 2023 – luty 2024, druga połowa maja 2024).
+        Dni bez prognozy pomijamy i podajemy ich liczbę na stronie.</li>
+      <li>Obecna wersja strony obejmuje krótki okres. Przy niewielu burzach wskaźniki POD i FAR są bardzo niepewne.</li>
+      <li>Nie przewidujemy pogody kosmicznej – pokazujemy wyłącznie porównanie prognoz NOAA z pomiarami.</li>
+    </ul>
+
+    <h2>Źródła i licencje</h2>
+    <ul>
+      <li>Prognozy: NOAA Space Weather Prediction Center (domena publiczna).</li>
+      <li>Indeks Kp: GFZ Helmholtz Centre for Geosciences, Matzka, J., Bronkalla, O., Tornow, K., Elger, K. and Stolle, C., 2021.
+        Geomagnetic Kp index. V. 1.0. GFZ Data Services, <a href="https://doi.org/10.5880/Kp.0001">https://doi.org/10.5880/Kp.0001</a>,
+        licencja <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>. Wartości Kp zaokrąglamy do dwóch miejsc po przecinku.</li>
+      <li>Nie używamy liczby plam słonecznych (SN), która ma inną licencję (CC BY-NC).</li>
+      <li>D3.js – licencja ISC (<a href="vendor/d3-LICENSE.txt">tekst licencji</a>).</li>
+      <li>Czcionki Inter i Space Grotesk – SIL Open Font License 1.1
+        (<a href="fonts/inter-OFL.txt">Inter</a>, <a href="fonts/space-grotesk-OFL.txt">Space Grotesk</a>).</li>
+    </ul>
+    <a class="back" href="index.html">← Wróć na stronę główną</a>
+  </main>
+</body>
+</html>

@@ -90,6 +90,19 @@ Zawsze oznaczaj go jako **przybliżenie**: Kp to wskaźnik globalny i nie mówi,
 
 Każda metryka ma na stronie jednozdaniowe wyjaśnienie dla laika.
 
+### 5.1 Ustalenia z Etapu 1 (zaakceptowane przez autora)
+
+- **Progi w skali co 1/3:** „Kp ≥ 5” liczymy jako **Kp ≥ 4.67** (`5-`), a „Kp ≥ 6” jako **Kp ≥ 5.67** (`6-`).
+  NOAA oznacza 4.67 jako G1, więc próg 5.00 pominąłby ok. 30% burzowych przedziałów.
+- **Które wydanie:** weryfikujemy prognozę z **00:30 UT** i tylko przedziały, które zaczynają się **po** wydaniu
+  (w tabeli NOAA przedziały z przeszłości są wypełnione obserwacjami, a nie prognozą). Wydanie 12:30 i dodatkowe
+  wydania (np. `…2011three_day_forecast.txt`) pomijamy.
+- **Format:** w 2022 r. NOAA podawała Kp w liczbach całkowitych, później co 1/3 (np. `3.67`). Parser czyta oba.
+- **Archiwum NCEI** (`www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/3day_forecast/RRRR/MM/`)
+  ma `Crawl-delay: 60` w robots.txt – pobieramy jeden plik na minutę. Luki: 2022-09/10, 2023-09 – 2024-02, 2024-05-15…31.
+- **Pomiar:** `https://www-app3.gfz-potsdam.de/kp_index/Kp_ap_since_1932.txt` (bez SN), znacznik D=1 definitywny / D=0 wstępny.
+- **Zakres na start:** wersja próbna na ostatnich 90 dniach; resztę archiwum autor dobierze, jeśli projekt mu się spodoba.
+
 ## 6. Struktura repozytorium
 
 ```
