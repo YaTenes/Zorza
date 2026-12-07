@@ -25,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw" / "noaa_3day"
 MISSING = CACHE / "missing.txt"
 ARCHIVE = "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/3day_forecast/"
+# Bieżąca prognoza prosto z SWPC – archiwum dostaje ją z ok. jednodniowym opóźnieniem.
+CURRENT = "https://services.swpc.noaa.gov/text/3-day-forecast.txt"
 CRAWL_DELAY = 60  # sekund, zgodnie z robots.txt serwera www.ngdc.noaa.gov
 USER_AGENT = "kp-forecast-verification/0.1 (python urllib)"
 
@@ -59,13 +61,41 @@ def download(url: str) -> bytes | None:
         raise
 
 
+def fetch_current() -> None:
+    """Zapisuje bieżącą prognozę SWPC, jeśli to wydanie z 00:30 UT, którego jeszcze nie mamy."""
+    from parse_forecast import ForecastFormatError, parse  # import lokalny: ten sam folder scripts/
+
+    try:
+        text = download(CURRENT).decode("utf-8", errors="replace")
+        records = parse(text)
+    except (urllib.error.URLError, TimeoutError, ForecastFormatError, AttributeError) as err:
+        print(f"Bieżąca prognoza SWPC: nie udało się pobrać lub odczytać ({err})", flush=True)
+        return
+    issue = records[0].issue_time
+    if (issue.hour, issue.minute) != (0, 30):
+        print(f"Bieżąca prognoza SWPC jest z {issue:%Y-%m-%d %H:%M} UT – to nie wydanie 00:30, pomijam.", flush=True)
+        return
+    path = local_path(issue.date())
+    if path.exists():
+        print(f"Bieżąca prognoza SWPC ({issue:%Y-%m-%d} 00:30) – już ją mamy.", flush=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"Bieżąca prognoza SWPC ({issue:%Y-%m-%d} 00:30) – zapisana.", flush=True)
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # polskie znaki i „–” w konsoli Windows
     parser = argparse.ArgumentParser(description="Pobiera prognozy NOAA z archiwum NCEI.")
     parser.add_argument("--days", type=int, help="ile ostatnich dni pobrać (licząc od wczoraj)")
     parser.add_argument("--start", type=dt.date.fromisoformat, help="pierwszy dzień, RRRR-MM-DD")
     parser.add_argument("--end", type=dt.date.fromisoformat, help="ostatni dzień, RRRR-MM-DD")
+    parser.add_argument("--current", action="store_true",
+                        help="najpierw pobierz bieżącą prognozę z SWPC (wydanie 00:30 z dzisiaj)")
     args = parser.parse_args()
+
+    if args.current:
+        fetch_current()
 
     today = dt.datetime.now(dt.timezone.utc).date()
     end = args.end or today

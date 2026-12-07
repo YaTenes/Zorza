@@ -1,0 +1,89 @@
+# Codzienna aktualizacja danych i publikacja strony na GitHub Pages.
+#
+# Co się dzieje:
+# 1. "update" (codziennie o 03:17 UTC albo po ręcznym uruchomieniu):
+#    testy → pobranie nowych prognoz NOAA i pomiarów GFZ → przeliczenie → commit zmienionych plików.
+#    Jeśli pobranie pomiarów się nie uda, zadanie kończy się błędem i NIC nie jest nadpisywane –
+#    na stronie zostają poprzednie dane, a strona sama pokaże ostrzeżenie o ich wieku.
+# 2. "deploy": publikuje folder site/ na GitHub Pages
+#    (także po każdej Twojej zmianie wysłanej na gałąź main).
+#
+# Codzienny commit danych sprawia też, że GitHub nie wyłączy harmonogramu
+# (robi to po 60 dniach bez aktywności w repozytorium).
+
+name: Aktualizacja danych i publikacja
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Testy parsera
+        run: python -m unittest discover -s tests
+
+      - name: Pobranie prognoz NOAA (bieżąca + brakujące z archiwum)
+        run: python scripts/fetch_forecasts.py --current --days 7
+
+      - name: Pobranie Kp z GFZ
+        run: python scripts/fetch_kp.py
+
+      - name: Przeliczenie wyników i danych strony
+        run: |
+          python scripts/verify.py
+          python scripts/build_site_data.py
+
+      - name: Zapisanie zmian w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/noaa_3day data/processed site/data
+          if git diff --cached --quiet; then
+            echo "Brak zmian w danych."
+            exit 0
+          fi
+          git commit -m "Aktualizacja danych $(date -u +%F)"
+          git push
+
+  deploy:
+    needs: update
+    # Publikujemy po udanej aktualizacji albo po zwykłym pushu (wtedy "update" jest pominięte)
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

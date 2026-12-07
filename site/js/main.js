@@ -4,6 +4,7 @@
 
 const d3 = window.d3;
 const STALE_AFTER_DAYS = 3;          // po tylu dniach bez aktualizacji pokazujemy ostrzeżenie
+const OBS_STALE_AFTER_DAYS = 2;      // GFZ publikuje Kp na bieżąco – pomiar starszy niż 2 dni oznacza problem
 const TIMELINE_DAYS = 30;
 const STEP_MS = 3 * 3600 * 1000;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -65,7 +66,7 @@ function renderStatus(data) {
   const status = document.getElementById("status");
   status.innerHTML = "";
   const items = [
-    `Prognozy NOAA wydane ${fmtDay(new Date(p.first_issue))} – ${fmtDay(new Date(p.last_issue))}`,
+    `Sprawdzone prognozy NOAA: wydane ${fmtDay(new Date(p.first_issue))} – ${fmtDay(new Date(p.last_issue))}`,
     `Ostatni pomiar Kp (GFZ): ${intervalLabel(new Date(last.time))}${last.source === "nowcast" ? " (wstępny)" : ""}`,
     `Dane przeliczone: ${fmtDay(generated)}`,
   ];
@@ -83,11 +84,18 @@ function renderStatus(data) {
   document.getElementById("footer-updated").textContent =
     `Ostatnia aktualizacja danych: ${fmtDay(generated)} (${data.generated_at.slice(11, 16)} UTC).`;
 
+  // Ostrzeżenie: strona dawno nieprzeliczona ALBO najnowszy pomiar jest stary (np. GFZ nie odpowiadało)
   const ageDays = (Date.now() - generated.getTime()) / 86400000;
+  const lastEnd = new Date(new Date(last.time).getTime() + STEP_MS);
+  const obsAgeDays = (Date.now() - lastEnd.getTime()) / 86400000;
+  const n = document.getElementById("stale-notice");
   if (ageDays > STALE_AFTER_DAYS) {
-    const n = document.getElementById("stale-notice");
     n.innerHTML = `<strong>Dane mogą być nieaktualne.</strong> Ostatnia aktualizacja była ${Math.floor(ageDays)} dni temu
       (${fmtDay(generated)}). Wykresy pokazują stan z tamtego dnia, a nie bieżący.`;
+    n.hidden = false;
+  } else if (obsAgeDays > OBS_STALE_AFTER_DAYS) {
+    n.innerHTML = `<strong>Pomiary są opóźnione.</strong> Najnowszy pomiar Kp pochodzi z ${intervalLabel(new Date(last.time))},
+      czyli sprzed ${Math.floor(obsAgeDays)} dni. Porównanie kończy się w tym miejscu.`;
     n.hidden = false;
   }
 

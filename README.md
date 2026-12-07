@@ -27,7 +27,19 @@ Projekt jest w budowie.
 | `tests/` | testy parsera i obliczeń |
 | `.github/workflows/` | automatyczna codzienna aktualizacja danych |
 
-## Podgląd lokalny
+## Uruchomienie na własnym komputerze
+
+Z głównego folderu projektu:
+
+```
+python scripts/fetch_forecasts.py --current --days 90   # prognozy NOAA (1 plik na minutę)
+python scripts/fetch_kp.py                              # pomiary Kp z GFZ
+python scripts/verify.py                                # porównanie + raport w terminalu
+python scripts/build_site_data.py                       # dane dla strony
+python -m unittest discover -s tests                    # testy parsera
+```
+
+Podgląd strony:
 
 ```
 cd site
@@ -35,6 +47,12 @@ python -m http.server
 ```
 
 Potem otwórz w przeglądarce adres http://localhost:8000
+
+## Automatyczna aktualizacja
+
+`.github/workflows/update.yml` codziennie o 03:17 UTC pobiera nowe dane, przelicza je,
+zapisuje zmiany w repozytorium i publikuje folder `site/` na GitHub Pages.
+Jeśli pobranie się nie uda, stare dane zostają bez zmian, a strona pokazuje ostrzeżenie.
 
 ## Źródła danych
 
