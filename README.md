@@ -21,7 +21,7 @@ Projekt jest w budowie.
 | Folder | Co zawiera |
 |---|---|
 | `scripts/` | skrypty pobierające i przeliczające dane (Python 3) |
-| `data/raw/` | surowe pobrane pliki (nie trafiają do repozytorium) |
+| `data/raw/` | surowe pobrane pliki (do repozytorium trafiają tylko prognozy NOAA z `noaa_3day/`) |
 | `data/processed/` | wyniki pośrednie (CSV/JSON) |
 | `site/` | gotowa strona publikowana na GitHub Pages |
 | `tests/` | testy parsera i obliczeń |
@@ -60,6 +60,16 @@ Jeśli pobranie się nie uda, stare dane zostają bez zmian, a strona pokazuje o
 - Indeks Kp: GFZ Helmholtz Centre for Geosciences, Matzka, J., Bronkalla, O., Tornow, K.,
   Elger, K. and Stolle, C., 2021. Geomagnetic Kp index. V. 1.0. GFZ Data Services,
   https://doi.org/10.5880/Kp.0001, licencja CC BY 4.0.
+  Wartości Kp zaokrąglamy do dwóch miejsc po przecinku.
+
+## Licencje
+
+- **Kod** (skrypty, strona): licencja MIT – zob. plik [LICENSE](LICENSE).
+- **Dane** w `data/` i `site/data/` nie są objęte licencją MIT:
+  prognozy NOAA są w domenie publicznej, a wartości Kp z GFZ są na licencji CC BY 4.0.
+  Kto je stąd weźmie, musi podać źródło GFZ tak jak powyżej.
+  Najnowsze i oficjalne dane zawsze są u źródła (NOAA SWPC, GFZ).
+- **D3.js** (`site/vendor/`): licencja ISC. **Czcionki** Inter i Space Grotesk (`site/fonts/`): SIL Open Font License 1.1.
 
 ## Prywatność
 
