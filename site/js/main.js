@@ -2,6 +2,8 @@
 // Dane: data/summary.json (przygotowany przez scripts/build_site_data.py).
 // Biblioteka D3 jest wczytana wcześniej z vendor/d3.min.js jako zmienna globalna `d3`.
 
+import { setupNow } from "./now.js";
+
 const d3 = window.d3;
 const STALE_AFTER_DAYS = 3;          // po tylu dniach bez aktualizacji pokazujemy ostrzeżenie
 const OBS_STALE_AFTER_DAYS = 2;      // GFZ publikuje Kp na bieżąco – pomiar starszy niż 2 dni oznacza problem
@@ -438,6 +440,7 @@ async function main() {
     return;
   }
   renderStatus(data);
+  setupNow(data, { intervalLabel, whenVisible, onResize, reduceMotion });
 
   const tl = document.getElementById("timeline-chart");
   whenVisible(tl, (animate) => renderTimeline(data, animate));

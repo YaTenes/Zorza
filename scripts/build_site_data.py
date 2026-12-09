@@ -81,13 +81,17 @@ def main() -> int:
                 missing.append(d.isoformat())
 
     # Najnowszy pomiar GFZ w ogóle (nie tylko ten, do którego mamy prognozę)
+    # oraz osiem ostatnich przedziałów (24 godziny) dla sekcji „Teraz”
     with OBSERVED.open(encoding="utf-8") as fh:
-        *_, last_obs = csv.DictReader(fh)
+        recent_rows = list(csv.DictReader(fh))[-8:]
+    last_obs = recent_rows[-1]
+    recent = [{"t": r["time"], "k": thirds(float(r["kp"])), "s": r["source"]} for r in recent_rows]
 
     data = {
         "generated_at": metrics["generated_at"],
         "period": metrics["period"],
         "last_measurement": {"time": last_obs["time"], "source": last_obs["source"]},
+        "recent_observed": recent,
         "missing_forecast_days": sorted(missing),
         "nowcast_share": metrics["nowcast_share"],
         "thresholds": metrics["thresholds"],

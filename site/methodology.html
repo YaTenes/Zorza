@@ -80,6 +80,15 @@
       <li>Nie przewidujemy pogody kosmicznej – pokazujemy wyłącznie porównanie prognoz NOAA z pomiarami.</li>
     </ul>
 
+    <h2>Owal zorzy w sekcji „Teraz”</h2>
+    <p>Owal zorzy na globie to <strong>nasze przybliżenie</strong>, a nie pomiar ani prognoza. Rysujemy pierścień
+      wokół północnego bieguna geomagnetycznego (model dipolowy, ok. 80,8° N, 72,7° W). Jego brzeg od strony równika
+      leży na szerokości geomagnetycznej <code>66,5° − 2,05° × Kp</code> – to prosty, często stosowany wzór
+      (np. Kp 0 → ok. 66°, Kp 5 → ok. 56°, Kp 9 → ok. 48°). Grubość pierścienia dobraliśmy tylko dla wyglądu.</p>
+    <p>Prawdziwy owal nie jest okręgiem: po stronie dziennej leży bliżej bieguna, a po nocnej dalej, i zmienia się
+      z minuty na minutę. Pokazujemy go dla <strong>ostatniego zmierzonego Kp</strong> z GFZ, a strona aktualizuje się raz
+      dziennie, więc nie jest to obraz „na żywo”.</p>
+
     <h2>Źródła i licencje</h2>
     <ul>
       <li>Prognozy: NOAA Space Weather Prediction Center (domena publiczna).</li>
@@ -89,6 +98,7 @@
       <li>Kod strony i skryptów – licencja MIT. Nie obejmuje ona danych: prognozy NOAA pozostają w domenie publicznej, a wartości Kp z GFZ – na licencji CC BY 4.0.
         Najnowsze i oficjalne dane zawsze znajdziesz u źródła.</li>
       <li>Nie używamy liczby plam słonecznych (SN), która ma inną licencję (CC BY-NC).</li>
+      <li>Kontury lądów na globie: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, skala 1:110 mln (domena publiczna), uproszczone przez nas.</li>
       <li>D3.js – licencja ISC (<a href="vendor/d3-LICENSE.txt">tekst licencji</a>).</li>
       <li>Czcionki Inter i Space Grotesk – SIL Open Font License 1.1
         (<a href="fonts/inter-OFL.txt">Inter</a>, <a href="fonts/space-grotesk-OFL.txt">Space Grotesk</a>).</li>

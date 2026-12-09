@@ -31,6 +31,49 @@
 
   <main id="main" class="wrap">
 
+    <!-- Sekcja 1: Teraz -->
+    <section class="section" aria-labelledby="now-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Ostatni pomiar</p>
+          <h2 id="now-title">Teraz</h2>
+          <p class="intro">
+            Ile wynosił ostatni zmierzony indeks Kp i jak daleko na południe mógł sięgać owal zorzy.
+            Przesuń suwak, żeby zobaczyć, jak owal rośnie razem z Kp.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="now">
+          <div>
+            <ul class="legend">
+              <li><span class="swatch oval" aria-hidden="true"></span>Owal zorzy – nasze przybliżenie</li>
+              <li><span class="swatch place" aria-hidden="true"></span>Polska</li>
+            </ul>
+            <div class="chart globe" id="now-globe"></div>
+          </div>
+          <div class="now-side">
+            <div class="now-kp" id="now-kp"></div>
+            <div id="now-recent"></div>
+            <div class="kp-slider">
+              <label for="kp-range">Sprawdź inne Kp: <output id="kp-range-out" for="kp-range"></output></label>
+              <input type="range" id="kp-range" min="0" max="27" step="1" value="0">
+              <div class="range-scale" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span></div>
+              <p id="kp-range-text" class="range-text" aria-live="polite"></p>
+              <button type="button" id="kp-reset" class="link-button" hidden>Wróć do zmierzonego Kp</button>
+            </div>
+          </div>
+        </div>
+        <ul class="explain">
+          <li><strong>Kp</strong> – globalny wskaźnik zaburzenia pola magnetycznego Ziemi, od 0 (spokój) do 9 (ekstremalna burza), liczony co 3 godziny.</li>
+          <li><strong>Owal zorzy</strong> – pierścień wokół bieguna geomagnetycznego, w którym najczęściej świeci zorza. Im wyższe Kp, tym dalej sięga na południe. Rysujemy go w uproszczeniu – to nie pomiar ani prognoza.</li>
+          <li><strong>Polska</strong> – Kp mówi o całej Ziemi, a nie o konkretnym mieście. Czy zorzę widać, zależy też od chmur, ciemności nieba i pory dnia.</li>
+        </ul>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="now-details">Pokaż liczby i źródło</button>
+        <div class="details" id="now-details" hidden></div>
+      </div>
+    </section>
+
     <!-- Sekcja 2: Prognoza kontra rzeczywistość -->
     <section class="section" aria-labelledby="timeline-title">
       <div class="section-head">
@@ -117,6 +160,7 @@
       <div>
         <h2>Licencje</h2>
         <p>Kod strony: licencja MIT (dotyczy kodu, nie danych).</p>
+        <p>Kontury lądów: Natural Earth (domena publiczna).</p>
         <p>Wykresy: D3.js (licencja ISC). Czcionki: Inter i Space Grotesk (SIL Open Font License).
           Wszystkie pliki są serwowane z tego samego serwera – strona nie łączy się z nikim innym.</p>
       </div>
