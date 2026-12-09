@@ -21,9 +21,10 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: write   # zapis nowych danych do repozytorium
+  pages: write      # publikacja strony
+  id-token: write   # potwierdzenie tożsamości przy publikacji
+  actions: read     # odczyt paczki ze stroną przygotowanej w tym samym uruchomieniu
 
 concurrency:
   group: update-and-deploy
