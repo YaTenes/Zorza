@@ -40,6 +40,13 @@ async function loadData() {
   return res.json();
 }
 
+// Polska odmiana liczebników: 1 prognozę, 2–4 prognozy, 5+ prognoz (ale 12–14 prognoz).
+function plural(n, one, few, many) {
+  if (n === 1) return one;
+  const d = n % 10, dd = n % 100;
+  return d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? few : many;
+}
+
 function prepare(data) {
   const s = data.series;
   const start = new Date(s.start);
@@ -103,9 +110,9 @@ function renderStatus(data) {
   if (days < 365) {
     const n = document.getElementById("sample-notice");
     const missing = data.missing_forecast_days.length;
-    n.innerHTML = `<strong>Wersja próbna.</strong> Analiza obejmuje tylko ${days} prognoz z ${fmtDay(new Date(p.first_issue))}
+    n.innerHTML = `<strong>Wersja próbna.</strong> Analiza obejmuje tylko ${days} ${plural(days, "prognozę", "prognozy", "prognoz")} z ${fmtDay(new Date(p.first_issue))}
       – ${fmtDay(new Date(p.last_issue))}. To za mało na mocne wnioski, zwłaszcza o burzach, których w tym czasie było niewiele.` +
-      (missing ? ` W archiwum NOAA brakuje prognoz z ${missing} dni.` : "");
+      (missing ? ` W archiwum NOAA brakuje prognoz z ${missing} ${missing === 1 ? "dnia" : "dni"}.` : "");
     n.hidden = false;
   }
 }
