@@ -74,7 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -86,5 +86,17 @@ jobs:
         with:
           path: site
 
+      # GitHub czasem nie widzi od razu paczki ze stroną („No artifacts named github-pages”),
+      # zwłaszcza gdy wcześniej w tym samym uruchomieniu zapisano nowe dane.
+      # Dlatego przy błędzie czekamy minutę i próbujemy jeszcze raz.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Przerwa przed ponowną próbą publikacji
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
