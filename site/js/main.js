@@ -3,6 +3,7 @@
 // Biblioteka D3 jest wczytana wcześniej z vendor/d3.min.js jako zmienna globalna `d3`.
 
 import { setupNow } from "./now.js";
+import { setupStripes } from "./stripes.js";
 
 const d3 = window.d3;
 const STALE_AFTER_DAYS = 3;          // po tylu dniach bez aktualizacji pokazujemy ostrzeżenie
@@ -441,6 +442,7 @@ async function main() {
   }
   renderStatus(data);
   setupNow(data, { intervalLabel, whenVisible, onResize, reduceMotion });
+  setupStripes(data, { whenVisible, onResize, makeTooltip, reduceMotion });
 
   const tl = document.getElementById("timeline-chart");
   whenVisible(tl, (animate) => renderTimeline(data, animate));

@@ -24,6 +24,7 @@ PAIRS = ROOT / "data" / "processed" / "forecast_vs_observed.csv"
 METRICS = ROOT / "data" / "processed" / "metrics.json"
 MISSING = ROOT / "data" / "raw" / "noaa_3day" / "missing.txt"
 OBSERVED = ROOT / "data" / "processed" / "kp_observed.csv"
+YEARLY = ROOT / "data" / "processed" / "kp_yearly.csv"
 OUT = ROOT / "site" / "data" / "summary.json"
 STEP = dt.timedelta(hours=3)
 
@@ -87,6 +88,15 @@ def main() -> int:
     last_obs = recent_rows[-1]
     recent = [{"t": r["time"], "k": thirds(float(r["kp"])), "s": r["source"]} for r in recent_rows]
 
+    # Paski Słońca: [rok, średni Kp, dni z burzą, dni z Kp ≥ 6-, czy rok niepełny lub z pomiarami wstępnymi]
+    yearly = []
+    if YEARLY.exists():
+        with YEARLY.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                incomplete = int(r["nowcast_intervals"]) > 0 or int(r["intervals"]) < 2920
+                yearly.append([int(r["year"]), round(float(r["kp_mean"]), 2),
+                               int(r["storm_days"]), int(r["aurora_pl_days"]), int(incomplete)])
+
     data = {
         "generated_at": metrics["generated_at"],
         "period": metrics["period"],
@@ -104,6 +114,7 @@ def main() -> int:
             "nowcast_from": nowcast[0] if nowcast else None,
             "forecast": {str(d): [fc[d].get(t) for t in times] for d in (1, 2, 3)},
         },
+        "yearly": yearly,
         "sources": {
             "forecast": "NOAA Space Weather Prediction Center, „3-Day Forecast” (domena publiczna)",
             "observed": "GFZ Helmholtz Centre for Geosciences, indeks Kp, CC BY 4.0, https://doi.org/10.5880/Kp.0001",

@@ -9,7 +9,7 @@ Każdy wiersz ma znacznik D: 1 = wartość definitywna, 0 = wstępna (nowcast).
 Wyniki:
 - data/raw/gfz/Kp_ap_since_1932.txt        – surowy plik (pamięć podręczna)
 - data/processed/kp_observed.csv           – Kp co 3 h od 2022 r. (do weryfikacji prognoz)
-- data/processed/kp_yearly.csv             – średni Kp w każdym roku od 1932 (na później: „Paski Słońca”)
+- data/processed/kp_yearly.csv             – średni Kp, dni z burzą i dni z Kp ≥ 6- w każdym roku od 1932 („Paski Słońca”)
 
 Użycie:
     python scripts/fetch_kp.py            # pobiera i przelicza
@@ -29,6 +29,9 @@ URL = "https://www-app3.gfz-potsdam.de/kp_index/Kp_ap_since_1932.txt"
 RAW = ROOT / "data" / "raw" / "gfz" / "Kp_ap_since_1932.txt"
 OUT_3H = ROOT / "data" / "processed" / "kp_observed.csv"
 OUT_YEARLY = ROOT / "data" / "processed" / "kp_yearly.csv"
+STORM_KP = 4.67      # Kp ≥ 5- (G1) – ten sam próg co w verify.py
+AURORA_PL_KP = 5.67  # Kp ≥ 6- – próg zorzy w Polsce (przybliżenie), jak w verify.py
+EPS = 0.005
 FIRST_YEAR_3H = 2022  # od tego roku są prognozy NOAA w archiwum
 USER_AGENT = "kp-forecast-verification/0.1 (python urllib)"
 
@@ -79,6 +82,7 @@ def main() -> int:
         return 1
 
     yearly = defaultdict(lambda: [0.0, 0, 0])  # suma, liczba, ile wstępnych
+    daily_max = {}                             # data → najwyższy Kp tego dnia
     OUT_3H.parent.mkdir(parents=True, exist_ok=True)
     n3h = 0
     last = None
@@ -90,17 +94,25 @@ def main() -> int:
             y[0] += kp
             y[1] += 1
             y[2] += source == "nowcast"
+            day = start.date()
+            daily_max[day] = max(daily_max.get(day, 0.0), kp)
             if start.year >= FIRST_YEAR_3H:
                 w.writerow([start.strftime("%Y-%m-%dT%H:%MZ"), f"{kp:.2f}", source])
                 n3h += 1
             last = (start, source)
 
+    # Dni z burzą (najwyższy Kp dnia ≥ 5-) i dni powyżej progu zorzy w Polsce (≥ 6-, przybliżenie)
+    storm_days, aurora_days = defaultdict(int), defaultdict(int)
+    for day, mx in daily_max.items():
+        storm_days[day.year] += mx >= STORM_KP - EPS
+        aurora_days[day.year] += mx >= AURORA_PL_KP - EPS
+
     with OUT_YEARLY.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["year", "kp_mean", "intervals", "nowcast_intervals"])
+        w.writerow(["year", "kp_mean", "intervals", "nowcast_intervals", "storm_days", "aurora_pl_days"])
         for year in sorted(yearly):
             s, n, pre = yearly[year]
-            w.writerow([year, f"{s / n:.3f}", n, pre])
+            w.writerow([year, f"{s / n:.3f}", n, pre, storm_days[year], aurora_days[year]])
 
     print(f"Zapisano {n3h} przedziałów od {FIRST_YEAR_3H} r. do {OUT_3H.relative_to(ROOT)}")
     print(f"Ostatni pomiar: {last[0]:%Y-%m-%d %H} UT ({last[1]})")
