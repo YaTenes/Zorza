@@ -300,14 +300,37 @@ function renderTimelineDetails(data, days, mae, nowcastFrom) {
 function renderShield(data, lead, animate) {
   const el = document.getElementById("shield-chart");
   el.innerHTML = "";
-  const pts = data.rows.filter((r) => r.f[lead] != null && r.obs != null)
-    .map((r) => ({ r, err: kp(r.f[lead] - r.obs), forecast: r.f[lead] }));
+  const ok = (p) => Math.abs(p.err) <= 1.005;
+  // Lekkie, stałe (zawsze takie samo) rozsunięcie w pionie, najwyżej ±0,14 Kp: błędy przyjmują tylko
+  // wartości co 1/3 Kp, więc bez tego tysiące punktów leżałyby jeden na drugim. Punkt „trafiony”
+  // nigdy nie wychodzi poza strefę ±1, a „chybiony” nigdy do niej nie wchodzi.
+  const jitter = (i) => ((((i + 1) * 2654435761) >>> 0) / 4294967296 - 0.5) * 0.28;
+  const pts = data.rows.filter((r) => r.f[lead] != null && r.obs != null).map((r) => {
+    const p = { r, err: kp(r.f[lead] - r.obs), forecast: r.f[lead] };
+    p.yv = ok(p) ? Math.max(-1, Math.min(1, p.err + jitter(r.i))) : p.err + jitter(r.i);
+    return p;
+  });
   const width = el.clientWidth || 700;
+  const narrow = width < 520;
   const height = Math.round(Math.max(260, Math.min(400, width * 0.6)));
-  const m = { top: 22, right: 10, bottom: 30, left: 38 };
+  const histW = narrow ? 46 : 78;                 // pasek z rozkładem błędów po prawej
+  const m = { top: 22, right: histW + 16, bottom: 30, left: 38 };
   const lim = Math.max(3, Math.ceil(d3.max(pts, (p) => Math.abs(p.err)) || 0));
   const x = d3.scaleUtc().domain(d3.extent(data.rows, (r) => r.mid)).range([m.left + 6, width - m.right - 6]);
-  const y = d3.scaleLinear().domain([-lim, lim]).range([height - m.bottom, m.top]);
+  const y = d3.scaleLinear().domain([-lim - 0.2, lim + 0.2]).range([height - m.bottom, m.top]);
+  // Przy długim okresie podpisujemy kwartały, a styczeń – numerem roku
+  const [t0, t1] = x.domain();
+  const long = t1 - t0 > 120 * 86400000;
+  const fmtMonth = pl.utcFormat("%b");
+  const xAxis = d3.axisBottom(x).tickSizeOuter(0);
+  if (long) {
+    xAxis.ticks(d3.utcMonth.every(narrow ? 6 : 3)).tickFormat((d, i) => {
+      const year = String(d.getUTCFullYear());
+      if (d.getUTCMonth() === 0) return year;
+      return i === 0 ? `${fmtMonth(d)} ${year}` : fmtMonth(d);   // pierwszy podpis zawsze z rokiem
+    });
+  }
+  else xAxis.ticks(narrow ? 4 : 7).tickFormat(fmtDayShort);
 
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${width} ${height}`).attr("role", "img")
     .attr("aria-label", `Błędy ${pts.length} prognoz ${leadName[lead]}. Liczby obok wykresu i w tabeli poniżej.`);
@@ -320,31 +343,45 @@ function renderShield(data, lead, animate) {
   svg.append("line").attr("x1", m.left).attr("x2", width - m.right).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "#3B4A68");
 
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - m.bottom})`)
-    .call(d3.axisBottom(x).ticks(width < 520 ? 4 : 7).tickFormat(fmtDayShort).tickSizeOuter(0));
+    .call(xAxis);
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`)
     .call(d3.axisLeft(y).ticks(Math.min(2 * lim, 12)).tickFormat((v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0")).tickSize(0).tickPadding(8))
     .call((g) => g.select(".domain").remove());
   svg.append("text").attr("class", "axis-label").attr("x", m.left + 6).attr("y", m.top - 8).text("↑ prognoza za wysoka");
   svg.append("text").attr("class", "axis-label").attr("x", m.left + 6).attr("y", height - m.bottom - 8).text("↓ prognoza za niska");
 
-  const ok = (p) => Math.abs(p.err) <= 1.005;
-  const dots = svg.append("g").selectAll("circle").data(pts).join("circle")
-    .attr("cx", (p) => x(p.r.mid)).attr("cy", (p) => y(p.err))
-    .attr("fill", (p) => (ok(p) ? "#4BE3A0" : "#070B14"))
-    .attr("stroke", (p) => (ok(p) ? "none" : "#FF9F5A"))
-    .attr("stroke-width", 2)
-    .attr("opacity", (p) => (ok(p) ? 0.75 : 1));
-  const radius = (p) => (ok(p) ? 2.8 : 4);
-  if (animate) {
-    const per = Math.min(4, 1400 / Math.max(1, pts.length));
-    dots.attr("r", 0).transition().delay((p, i) => i * per).duration(450).ease(d3.easeBackOut).attr("r", radius);
-  } else {
-    dots.attr("r", radius);
-  }
+  // Punkty: oba rodzaje tej samej wielkości i przezroczystości, żeby żaden nie „ważył” wizualnie więcej.
+  // Przy tysiącach prognoz punkty są mniejsze i półprzezroczyste – gęstość widać po jasności.
+  const many = pts.length > 1500;
+  const radius = many ? (narrow ? 1.3 : 1.7) : 2.8;
+  const clipId = `shield-reveal-${lead}`;
+  const clip = svg.append("defs").append("clipPath").attr("id", clipId).append("rect")
+    .attr("x", 0).attr("y", 0).attr("height", height).attr("width", animate ? m.left : width);
+  svg.append("g").attr("clip-path", `url(#${clipId})`).selectAll("circle").data(pts).join("circle")
+    .attr("cx", (p) => x(p.r.mid)).attr("cy", (p) => y(p.yv)).attr("r", radius)
+    .attr("fill", (p) => (ok(p) ? "#4BE3A0" : "#FF9F5A"))
+    .attr("opacity", many ? 0.5 : 0.8);
+  if (animate) clip.transition().duration(1800).ease(d3.easeCubicInOut).attr("width", width);
+
+  // Rozkład błędów po prawej: jaka część prognoz miała dany błąd (co 1/3 Kp)
+  const bins = d3.rollups(pts, (v) => v.length, (p) => Math.round(p.err * 3));
+  const maxShare = d3.max(bins, (b) => b[1]) / pts.length;
+  const hx0 = width - histW - 4;
+  const hx = d3.scaleLinear().domain([0, maxShare]).range([0, histW - 6]);
+  const barH = Math.max(1.5, (y(0) - y(1 / 3)) * 0.78);
+  svg.append("line").attr("x1", hx0 - 6).attr("x2", hx0 - 6).attr("y1", m.top).attr("y2", height - m.bottom).attr("stroke", "#3B4A68");
+  svg.append("text").attr("class", "axis-label").attr("x", width - 2).attr("y", m.top - 8).attr("text-anchor", "end")
+    .text(narrow ? "ile" : "ile prognoz");
+  const bars = svg.append("g").selectAll("rect").data(bins).join("rect")
+    .attr("x", hx0).attr("y", ([k]) => y(k / 3) - barH / 2).attr("height", barH).attr("rx", 1)
+    .attr("fill", ([k]) => (Math.abs(k) <= 3 ? "#4BE3A0" : "#FF9F5A"))
+    .attr("width", animate ? 0 : ([, n]) => hx(n / pts.length));
+  bars.append("title").text(([k, n]) => `Błąd ${fmtSigned(k / 3)} Kp: ${nfPct.format(n / pts.length)} prognoz (${n})`);
+  if (animate) bars.transition().delay(600).duration(1200).ease(d3.easeCubicOut).attr("width", ([, n]) => hx(n / pts.length));
 
   // Dymek: najbliższy punkt
   const tip = makeTooltip(el);
-  const delaunay = d3.Delaunay.from(pts, (p) => x(p.r.mid), (p) => y(p.err));
+  const delaunay = d3.Delaunay.from(pts, (p) => x(p.r.mid), (p) => y(p.yv));
   const hl = svg.append("circle").attr("r", 7).attr("fill", "none").attr("stroke", "#E8EDF6").attr("opacity", 0);
   svg.append("rect").attr("x", m.left).attr("y", m.top).attr("width", width - m.left - m.right).attr("height", height - m.top - m.bottom)
     .attr("fill", "transparent")
@@ -352,11 +389,11 @@ function renderShield(data, lead, animate) {
       const [px, py] = d3.pointer(ev);
       const p = pts[delaunay.find(px, py)];
       if (!p) return;
-      hl.attr("cx", x(p.r.mid)).attr("cy", y(p.err)).attr("opacity", 0.8);
+      hl.attr("cx", x(p.r.mid)).attr("cy", y(p.yv)).attr("opacity", 0.8);
       const scale = el.clientWidth / width;
       tip.show(`<strong>${intervalLabel(p.r.t)}</strong><br>Prognoza ${leadName[lead]}: <strong>${fmtKp(p.forecast)}</strong><br>
         Pomiar: <strong>${fmtKp(p.r.obs)}</strong>${p.r.nowcast ? ' <span class="muted">(wstępny)</span>' : ""}<br>
-        Błąd: <strong>${fmtSigned(p.err)}</strong>`, x(p.r.mid) * scale, y(p.err) * scale);
+        Błąd: <strong>${fmtSigned(p.err)}</strong>`, x(p.r.mid) * scale, y(p.yv) * scale);
     })
     .on("pointerleave", () => { tip.hide(); hl.attr("opacity", 0); });
 

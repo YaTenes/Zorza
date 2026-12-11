@@ -150,7 +150,8 @@ main { padding-bottom: 40px; }
 .swatch.bracket { height: 7px; border: 1.5px solid var(--muted); border-bottom: 0; border-radius: 0; background: transparent; }
 .swatch.miss { background: rgba(255, 159, 90, 0.35); border: 1px solid var(--orange); }
 .swatch.dot-ok { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
-.swatch.dot-miss { width: 12px; height: 12px; border-radius: 50%; background: transparent; border: 2.5px solid var(--orange); }
+.swatch.dot-miss { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+.swatch.hist { width: 6px; height: 14px; border-radius: 1px; background: linear-gradient(180deg, var(--orange) 0 25%, var(--green) 25% 75%, var(--orange) 75%); }
 .swatch.band { background: rgba(75, 227, 160, 0.14); border: 1px dashed rgba(75, 227, 160, 0.55); }
 
 /* Osie wykresów (D3) */
