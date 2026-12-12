@@ -4,6 +4,8 @@
 
 import { setupNow } from "./now.js";
 import { setupStripes } from "./stripes.js";
+import { setupLeadtime } from "./leadtime.js";
+import { setupEvents } from "./events.js";
 
 const d3 = window.d3;
 const STALE_AFTER_DAYS = 3;          // po tylu dniach bez aktualizacji pokazujemy ostrzeżenie
@@ -491,6 +493,9 @@ async function main() {
   onResize(sh, () => renderShield(data, lead, false));
   renderShieldStats(data.metrics["1"], 1);
   renderShieldDetails(data);
+
+  setupLeadtime(data, { whenVisible, onResize });
+  setupEvents(data, { whenVisible, onResize, makeTooltip, reduceMotion });
 
   document.querySelectorAll("#lead-toggle button").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -238,6 +238,29 @@ main { padding-bottom: 40px; }
 .stripes-facts { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 18px; }
 .table-scroll { max-height: 360px; overflow-y: auto; }
 
+/* ---------- Sekcja „Trafność a wyprzedzenie” ---------- */
+.lt-swatch { width: 28px; height: 10px; flex: none; }
+.lt-value { font: 600 13px var(--font-body); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.lt-name { font: 600 12.5px var(--font-body); }
+.lt-facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px; }
+.stat .arrow { color: var(--muted); font-weight: 400; }
+.stat.storm .value { color: var(--violet); }
+.stat.aurora .value { color: #FFC59A; }
+
+/* ---------- Sekcja „Burze i alerty zorzowe” ---------- */
+.ev-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 18px; }
+.ev-controls .toggle button { white-space: nowrap; }
+.ev-bracket text { font: 600 13px var(--font-body); }
+.ev-num { font: 700 30px var(--font-head); }
+.ev-title { fill: var(--text); font: 600 14px var(--font-body); }
+.ev-hint { fill: var(--muted); font: 12px var(--font-body); }
+.ev-facts { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px; }
+@media (max-width: 520px) {
+  .ev-num { font-size: 24px; }
+  .ev-title { font-size: 12px; }
+  .ev-bracket text { font-size: 11.5px; }
+}
+
 .toggle { display: inline-flex; background: #0A1020; border: 1px solid var(--card-edge); border-radius: 999px; padding: 4px; gap: 4px; }
 .toggle button {
   font: inherit; font-size: 0.92rem; color: var(--muted); background: transparent;

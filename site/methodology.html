@@ -57,6 +57,14 @@
       <li><strong>POD</strong> (prawdopodobieństwo wykrycia) – jaką część prawdziwych burz prognoza zapowiedziała.</li>
       <li><strong>FAR</strong> (wskaźnik fałszywych alarmów) – jaka część zapowiedzianych burz nie nastąpiła.</li>
     </ul>
+    <p><strong>Burze liczymy w dniach, nie w przedziałach.</strong> W sekcjach „Trafność a wyprzedzenie” i „Burze i alerty
+      zorzowe” dla każdego dnia bierzemy najwyższy Kp z prognozy i najwyższy Kp zmierzony, tylko z przedziałów, które
+      zaczynają się po wydaniu prognozy (dla prognozy „na dziś” bez przedziału 00–03 UT). Dzień jest:
+      <em>trafiony</em>, gdy obie wartości sięgnęły progu; <em>fałszywym alarmem</em>, gdy sięgnęła go tylko prognoza;
+      <em>przegapiony</em>, gdy sięgnął go tylko pomiar. Dzięki temu burza zapowiedziana na wieczór, która przyszła po południu,
+      liczy się jako trafiona. Gdybyśmy porównywali pojedyncze 3-godzinne przedziały, wyniki byłyby wyraźnie gorsze
+      (POD zwykle dwa–trzy razy niższe) – obie wersje są w pliku <code>data/processed/metrics.json</code> w repozytorium.</p>
+    <p>Zdania typu „4 z 10 zapowiedzi się sprawdziło” to te same liczby co FAR i POD, zaokrąglone do pełnych dziesiątek procent.</p>
 
     <h2>Wykresy – co jest pomiarem, a co naszą interpretacją</h2>
     <ul>

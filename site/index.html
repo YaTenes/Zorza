@@ -141,6 +141,69 @@
       </div>
     </section>
 
+    <!-- Sekcja 4: Trafność a wyprzedzenie -->
+    <section class="section" aria-labelledby="leadtime-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Im dalej, tym trudniej?</p>
+          <h2 id="leadtime-title">Trafność a wyprzedzenie</h2>
+          <p class="intro">
+            NOAA wydaje prognozę na trzy dni naprzód. Sprawdzamy, jak jej jakość zmienia się z każdym dniem
+            wyprzedzenia: osobno dla zwykłych dni i osobno dla burz.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="legend lt-legend" id="leadtime-legend"></ul>
+        <div class="chart" id="leadtime-chart"></div>
+        <div class="stats lt-facts" id="leadtime-takeaway"></div>
+        <ul class="explain">
+          <li><strong>Prawie dokładne</strong> – w danym 3-godzinnym przedziale prognoza pomyliła się najwyżej o 1 Kp.</li>
+          <li><strong>Burze zapowiedziane</strong> – jaka część dni, w których naprawdę była burza, miała ją w prognozie.</li>
+          <li>Większość dni jest spokojna, a spokój łatwo przewidzieć nawet z wyprzedzeniem. Trudne są burze – i to je widać na wykresie.</li>
+        </ul>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="leadtime-details">Pokaż liczby i źródło</button>
+        <div class="details" id="leadtime-details" hidden></div>
+      </div>
+    </section>
+
+    <!-- Sekcja 5: Burze i alerty zorzowe -->
+    <section class="section" aria-labelledby="events-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Zorza miała być. Czy była?</p>
+          <h2 id="events-title">Burze i alerty zorzowe</h2>
+          <p class="intro">
+            Każdy kwadracik to jeden dzień, w którym NOAA zapowiadała burzę albo burza naprawdę wystąpiła.
+            Najedź na kwadracik, żeby zobaczyć datę i liczby.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ev-controls">
+          <div class="toggle" role="group" aria-label="Próg" id="events-thr">
+            <button type="button" data-thr="storm" aria-pressed="true">Burza (Kp ≥ 5-)</button>
+            <button type="button" data-thr="aurora_pl" aria-pressed="false">Kp ≥ 6- (zorza)</button>
+          </div>
+          <div class="toggle" role="group" aria-label="Wyprzedzenie prognozy" id="events-lead">
+            <button type="button" data-lead="1" aria-pressed="true">Na dziś</button>
+            <button type="button" data-lead="2" aria-pressed="false">Na jutro</button>
+            <button type="button" data-lead="3" aria-pressed="false">Na pojutrze</button>
+          </div>
+        </div>
+        <div class="chart" id="events-chart"></div>
+        <div class="stats ev-facts" id="events-facts" aria-live="polite"></div>
+        <ul class="explain">
+          <li><strong>Fałszywy alarm</strong> – burza była zapowiedziana, ale Kp nie sięgnął progu.</li>
+          <li><strong>Przegapiona</strong> – Kp sięgnął progu, choć prognoza tego nie zapowiadała.</li>
+          <li><strong>Kp ≥ 6-</strong> to nasze przybliżenie progu, od którego zorza bywa widoczna w Polsce. Kp jest wskaźnikiem
+            globalnym – nie mówi, czy nad Polską było pogodnie ani czy zorzę ktoś widział.</li>
+        </ul>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="events-details">Pokaż liczby i źródło</button>
+        <div class="details" id="events-details" hidden></div>
+      </div>
+    </section>
+
     <!-- Sekcja 6: Paski Słońca -->
     <section class="section" aria-labelledby="stripes-title">
       <div class="section-head">
