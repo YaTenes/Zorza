@@ -19,7 +19,7 @@
     <h1>Zorza miała być. <span class="accent">Czy była?</span></h1>
     <p class="lead">
       Codziennie amerykańska służba <strong>NOAA</strong> zapowiada, jak mocno pole magnetyczne Ziemi
-      będzie poruszone przez Słońce (indeks <strong>Kp</strong>, od 0 do 9). Sprawdzamy te zapowiedzi
+      będzie poruszone przez Słońce (indeks <a href="#czym-jest-kp"><strong>Kp</strong></a>, od 0 do 9). Sprawdzamy te zapowiedzi
       z tym, co naprawdę zmierzyło niemieckie centrum <strong>GFZ Potsdam</strong>.
     </p>
     <div class="status" id="status">
@@ -71,6 +71,101 @@
         </ul>
         <button type="button" class="details-toggle" aria-expanded="false" aria-controls="now-details">Pokaż liczby i źródło</button>
         <div class="details" id="now-details" hidden></div>
+      </div>
+    </section>
+
+    <!-- Sekcja 1b: Czym jest Kp? (sam tekst, bez JavaScriptu) -->
+    <section class="section" id="czym-jest-kp" aria-labelledby="kp-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Zanim porównamy prognozy</p>
+          <h2 id="kp-title">Czym jest Kp?</h2>
+          <p class="intro">
+            Kp to jedna liczba na każde 3 godziny. Mówi, jak mocno w tym czasie drgało pole magnetyczne Ziemi.
+            Drgania wywołuje wiatr słoneczny, czyli strumień naładowanych cząstek ze Słońca.
+            Im silniejszy podmuch, tym wyższe Kp i tym dalej na południe sięga zorza.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kp-explainer">
+          <div>
+            <h3 class="kp-h">Skala od 0 do 9</h3>
+            <div class="table-wrap">
+              <table class="kp-scale">
+                <caption>
+                  „Jak często” to odsetek wszystkich 3-godzinnych przedziałów z lat 1932–2025
+                  (dane definitywne GFZ, nasze obliczenie). Nazwy burz G1–G5 pochodzą ze skali NOAA.
+                </caption>
+                <thead>
+                  <tr><th scope="col">Kp</th><th scope="col">Co to znaczy</th><th scope="col">Jak często</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="kp-sw" style="--c:#1F4A66" aria-hidden="true"></span>0 – 3+</td><td>spokojnie</td><td>82%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#2F9C86" aria-hidden="true"></span>4- – 4+</td><td>pole niespokojne</td><td>11%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#4BE3A0" aria-hidden="true"></span>5- – 5+</td><td>słaba burza (G1)</td><td>4,6%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#9BEFC6" aria-hidden="true"></span>6- – 6+</td><td>burza umiarkowana (G2)<span class="kp-note">od tego progu zorza bywa widoczna w Polsce (przybliżenie)</span></td><td>1,6%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#C9F5DF" aria-hidden="true"></span>7- – 7+</td><td>burza silna (G3)</td><td>0,6%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#E3D6FF" aria-hidden="true"></span>8- – 9-</td><td>burza bardzo silna (G4)</td><td>0,3%</td></tr>
+                  <tr><td><span class="kp-sw" style="--c:#FFFFFF" aria-hidden="true"></span>9o</td><td>burza ekstremalna (G5)</td><td>31 razy w&nbsp;94&nbsp;lata</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3 class="kp-h">Jak się go liczy</h3>
+            <ol class="kp-steps">
+              <li><strong>13 obserwatoriów magnetycznych</strong> na całym świecie bez przerwy mierzy pole magnetyczne Ziemi.
+                Najbliżej Polski są Niemegk i Wingst (Niemcy), Brorfelde (Dania) i Uppsala (Szwecja).</li>
+              <li>Co 3 godziny każde obserwatorium sprawdza, <strong>jak bardzo wahało się pole</strong>. Najpierw odejmuje
+                zwykły, codzienny rytm, który wywołuje samo Słońce oświetlające górne warstwy atmosfery. Wynik zamienia
+                na liczbę K od 0 do 9.</li>
+              <li>Obserwatoria bliżej bieguna widzą większe wahania, więc każde ma <strong>własne progi</strong>.
+                Wyniki ujednolica się, a potem <strong>uśrednia</strong>. Tak powstaje Kp („p” od „planetarny”).</li>
+              <li>Kp podaje się w <strong>trzecich częściach</strong>: 5- (4,67), 5o (5,00), 5+ (5,33). Razem jest 28 możliwych
+                wartości, od 0o do 9o.</li>
+            </ol>
+          </div>
+        </div>
+        <ul class="explain">
+          <li><strong>Skala nie jest liniowa.</strong> Kp 6 to nie „dwa razy więcej” niż Kp 3. Na liniowym odpowiedniku Kp,
+            indeksie ap, Kp 3 to 15, Kp 6 to 80, a Kp 9 to 400. Każdy kolejny stopień oznacza dużo silniejsze zaburzenie.</li>
+          <li><strong>Kp mówi o całej Ziemi</strong>, a nie o konkretnym miejscu. Wysokie Kp znaczy, że owal zorzy się poszerza,
+            ale to, czy zorzę widać nad Twoim miastem, zależy też od chmur, świateł i pory dnia.</li>
+          <li><strong>Pomiar z GFZ, prognoza z NOAA.</strong> Oficjalny Kp liczy GFZ Potsdam i to on jest u nas „pomiarem”.
+            NOAA na bieżąco szacuje własny Kp z 8 obserwatoriów i na nim opiera prognozy, więc obie wartości mogą się nieco różnić.</li>
+          <li><strong>Najpierw wstępny, potem definitywny.</strong> GFZ podaje Kp na bieżąco, a po kilku tygodniach zatwierdza
+            wartości definitywne. Na wykresach zaznaczamy, które pomiary są jeszcze wstępne.</li>
+        </ul>
+        <button type="button" class="details-toggle" aria-expanded="false" aria-controls="kp-details">Pokaż liczby i źródło</button>
+        <div class="details" id="kp-details" hidden>
+          <div class="table-wrap">
+            <table class="kp-ap">
+              <caption>Wartość indeksu ap dla każdej wartości Kp (z pliku GFZ). ap rośnie liniowo z siłą zaburzenia (jednostka: ok. 2 nT).</caption>
+              <thead><tr><th scope="col">Kp</th><th scope="col">−</th><th scope="col">o</th><th scope="col">+</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0</th><td>–</td><td>0</td><td>2</td></tr>
+                <tr><th scope="row">1</th><td>3</td><td>4</td><td>5</td></tr>
+                <tr><th scope="row">2</th><td>6</td><td>7</td><td>9</td></tr>
+                <tr><th scope="row">3</th><td>12</td><td>15</td><td>18</td></tr>
+                <tr><th scope="row">4</th><td>22</td><td>27</td><td>32</td></tr>
+                <tr><th scope="row">5</th><td>39</td><td>48</td><td>56</td></tr>
+                <tr><th scope="row">6</th><td>67</td><td>80</td><td>94</td></tr>
+                <tr><th scope="row">7</th><td>111</td><td>132</td><td>154</td></tr>
+                <tr><th scope="row">8</th><td>179</td><td>207</td><td>236</td></tr>
+                <tr><th scope="row">9</th><td>300</td><td>400</td><td>–</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>„Jak często”: 274 672 przedziały 3-godzinne z lat 1932–2025, wyłącznie wartości definitywne z pliku GFZ
+            <code>Kp_ap_since_1932.txt</code> (nasze obliczenie). Próg G1 liczymy od 5- (4,67), tak jak w reszcie strony,
+            a G5 tylko dla 9o, tak jak w skali NOAA.</p>
+          <p>Źródła opisu: strona <a href="https://kp.gfz.de/en/about-kp">„About Kp index” GFZ</a>;
+            Matzka i in. (2021), <a href="https://doi.org/10.1029/2020SW002641">„The geomagnetic Kp index and derived indices
+            of geomagnetic activity”</a>, Space Weather; <a href="https://www.swpc.noaa.gov/noaa-scales-explanation">skala burz NOAA</a>
+            oraz <a href="https://www.swpc.noaa.gov/products/planetary-k-index">opis szacunkowego Kp NOAA</a>.
+            Więcej szczegółów: <a href="methodology.html#kp">Metodologia</a>.</p>
+        </div>
       </div>
     </section>
 

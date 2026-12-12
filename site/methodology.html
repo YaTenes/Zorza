@@ -14,9 +14,48 @@
     <h1>Metodologia i źródła</h1>
     <p class="lead">Jak porównujemy prognozy NOAA z pomiarami – krok po kroku, żeby każdy mógł sprawdzić nasze liczby.</p>
 
+    <h2 id="kp">Czym jest indeks Kp</h2>
+    <p><strong>Indeks Kp</strong> opisuje, jak mocno pole magnetyczne Ziemi jest zaburzone przez wiatr słoneczny, w skali od 0 (spokój)
+      do 9 (ekstremalna burza). Podaje się go dla 3-godzinnych przedziałów czasu (00–03, 03–06 … 21–24 UT).
+      Wprowadził go Julius Bartels w 1949 r., a ciągła seria zaczyna się w 1932 r. Oficjalny Kp, uznawany przez
+      Międzynarodowe Stowarzyszenie Geomagnetyzmu i Aeronomii (IAGA), liczy i publikuje GFZ Potsdam.</p>
+    <h3>Jak powstaje</h3>
+    <ol>
+      <li><strong>Pomiar.</strong> 13 obserwatoriów geomagnetycznych na średnich szerokościach geograficznych (11 na półkuli północnej,
+        2 na południowej): Sitka, Meanook, Ottawa, Fredericksburg, Lerwick, Eskdalemuir, Hartland, Wingst, Niemegk, Brorfelde,
+        Uppsala, Eyrewell i Canberra. Rejestrują one zmiany składowych pola magnetycznego.</li>
+      <li><strong>Indeks K każdego obserwatorium.</strong> Dla każdego 3-godzinnego przedziału obserwatorium wyznacza zakres wahań
+        (maksimum minus minimum) dwóch poziomych składowych pola, po odjęciu regularnej zmiany dobowej. Ta zmiana powstaje
+        dlatego, że Słońce oświetla po dziennej stronie jonosferę, czyli górną warstwę atmosfery, i płyną w niej prądy elektryczne.
+        Zakres zamienia się na liczbę K od 0 do 9 według skali <strong>quasi-logarytmicznej</strong>, czyli każdy kolejny stopień
+        wymaga dużo większego zakresu wahań niż poprzedni. Progi są dobrane osobno dla każdego obserwatorium: stacje bliżej
+        bieguna widzą większe wahania.</li>
+      <li><strong>Ujednolicenie (Ks).</strong> Wartości K przelicza się według tabel przygotowanych dla każdego obserwatorium,
+        żeby wynik jak najmniej zależał od jego położenia.</li>
+      <li><strong>Średnia (Kp).</strong> Kp to średnia z wartości Ks wszystkich obserwatoriów, podawana w trzecich częściach:
+        0o, 0+, 1-, 1o, 1+ … 9-, 9o (28 wartości).</li>
+    </ol>
+    <h3>Kp i ap</h3>
+    <p>Skala Kp nie jest liniowa. Jej liniowym odpowiednikiem jest indeks <strong>ap</strong>, w jednostkach ok. 2 nT:
+      Kp 3 odpowiada ap = 15, Kp 6 – ap = 80, Kp 9 – ap = 400. Pełną tabelę podajemy na stronie głównej w sekcji
+      „Czym jest Kp?”. Odczytaliśmy ją z pliku GFZ, który podaje obie wartości dla każdego przedziału.</p>
+    <h3>Skala burz NOAA</h3>
+    <p>NOAA nazywa burze według Kp: G1 (Kp 5), G2 (Kp 6), G3 (Kp 7), G4 (Kp 8 oraz 9-) i G5 (Kp 9o).
+      Za G1 uznajemy, tak jak NOAA w swoich prognozach, już wartość 5- (4,67). Więcej o tym piszemy w części „Progi burz”.
+      Częstość poszczególnych poziomów w sekcji „Czym jest Kp?” policzyliśmy z 274 672 definitywnych 3-godzinnych wartości
+      Kp z lat 1932–2025.</p>
+    <h3>Kp z GFZ a szacunkowy Kp z NOAA</h3>
+    <p>GFZ publikuje Kp na bieżąco jako wartości wstępne (nowcast), a co miesiąc zatwierdza wartości definitywne.
+      NOAA SWPC wylicza w czasie rzeczywistym <strong>własny, szacunkowy Kp</strong> z 8 magnetometrów (Sitka, Meanook,
+      Ottawa, Fredericksburg, Hartland, Wingst, Niemegk, Canberra). Na nim opiera alerty i ostrzeżenia. Szacunek NOAA i oficjalny Kp z GFZ mogą się trochę różnić.
+      To jeden z powodów, dla których prognoza nie może być idealnie zgodna z pomiarem nawet przy dobrej prognozie.</p>
+    <p>Źródła tej części: <a href="https://kp.gfz.de/en/about-kp">GFZ, „About Kp index”</a>;
+      Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. i Morschhauser, A. (2021), „The geomagnetic Kp index and derived
+      indices of geomagnetic activity”, Space Weather, <a href="https://doi.org/10.1029/2020SW002641">doi:10.1029/2020SW002641</a>;
+      <a href="https://www.swpc.noaa.gov/noaa-scales-explanation">NOAA Space Weather Scales</a>;
+      <a href="https://www.swpc.noaa.gov/products/planetary-k-index">NOAA SWPC, „Planetary K-index”</a>.</p>
+
     <h2>Co porównujemy</h2>
-    <p><strong>Indeks Kp</strong> opisuje, jak mocno pole magnetyczne Ziemi jest zaburzone przez wiatr słoneczny – od 0 (spokój)
-      do 9 (bardzo silna burza). Podaje się go dla 3-godzinnych przedziałów czasu (00–03, 03–06 … 21–24 UT).</p>
     <ul>
       <li><strong>Prognoza:</strong> „3-Day Forecast” NOAA Space Weather Prediction Center – tabela „NOAA Kp index breakdown”
         z prognozą Kp na każdy 3-godzinny przedział trzech kolejnych dni. Archiwum: NOAA NCEI.</li>
