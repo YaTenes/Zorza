@@ -81,6 +81,12 @@ def main() -> int:
             if first_day <= d <= last_day:
                 missing.append(d.isoformat())
 
+    # Najnowsza pobrana prognoza (wydanie 00:30 UT), także taka, której jeszcze nie da się
+    # sprawdzić. Strona porównuje ją z datą przeliczenia i ostrzega, gdy NOAA dawno nic nie wydała.
+    issues = sorted(p.name[:8] for p in MISSING.parent.glob("*/????????0030three_day_forecast.txt"))
+    latest_forecast = (dt.datetime.strptime(issues[-1], "%Y%m%d").date().isoformat()
+                       if issues else None)
+
     # Najnowszy pomiar GFZ w ogóle (nie tylko ten, do którego mamy prognozę)
     # oraz osiem ostatnich przedziałów (24 godziny) dla sekcji „Teraz”
     with OBSERVED.open(encoding="utf-8") as fh:
@@ -103,6 +109,7 @@ def main() -> int:
         "last_measurement": {"time": last_obs["time"], "source": last_obs["source"]},
         "recent_observed": recent,
         "missing_forecast_days": sorted(missing),
+        "latest_forecast_issue": latest_forecast,
         "nowcast_share": metrics["nowcast_share"],
         "thresholds": metrics["thresholds"],
         "metrics": metrics["by_lead_day"],

@@ -10,6 +10,7 @@ import { setupEvents } from "./events.js";
 const d3 = window.d3;
 const STALE_AFTER_DAYS = 3;          // po tylu dniach bez aktualizacji pokazujemy ostrzeżenie
 const OBS_STALE_AFTER_DAYS = 2;      // GFZ publikuje Kp na bieżąco – pomiar starszy niż 2 dni oznacza problem
+const FORECAST_GAP_DAYS = 2;         // NOAA wydaje prognozę codziennie – 2 dni bez nowej to już nie przypadek
 const TIMELINE_DAYS = 30;
 const STEP_MS = 3 * 3600 * 1000;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -113,6 +114,20 @@ function renderStatus(data) {
     n.innerHTML = `<strong>Pomiary są opóźnione.</strong> Najnowszy pomiar Kp pochodzi z ${intervalLabel(new Date(last.time))},
       czyli sprzed ${Math.floor(obsAgeDays)} dni. Porównanie kończy się w tym miejscu.`;
     n.hidden = false;
+  }
+
+  // Ostrzeżenie: od kilku dni nie ma nowej prognozy NOAA. Liczymy względem dnia przeliczenia danych,
+  // a nie dzisiejszej daty – to, że sama strona jest nieaktualna, mówi komunikat powyżej.
+  if (data.latest_forecast_issue) {
+    const latest = new Date(data.latest_forecast_issue + "T00:30Z");
+    const gapDays = Math.floor((d3.utcDay.floor(generated) - d3.utcDay.floor(latest)) / 86400000);
+    if (gapDays >= FORECAST_GAP_DAYS) {
+      const f = document.getElementById("forecast-notice");
+      f.innerHTML = `<strong>Brak nowych prognoz NOAA.</strong> Najnowsza prognoza, jaką mamy, została wydana
+        ${fmtDay(latest)}, czyli ${gapDays} ${plural(gapDays, "dzień", "dni", "dni")} przed ostatnią aktualizacją strony.
+        NOAA mogła jej nie opublikować albo nie udało nam się jej pobrać. Dni bez prognozy nie trafiają do porównania.`;
+      f.hidden = false;
+    }
   }
 
   const days = data.period.forecasts;
