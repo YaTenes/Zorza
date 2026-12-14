@@ -1,0 +1,54 @@
+Product: 3-Day Forecast
+Issued: 2022 Apr 06 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Apr 06-Apr 08 2022 is 5 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Apr 06-Apr 08 2022
+
+            Apr 06     Apr 07     Apr 08
+00-03UT        2          5 (G1)     3     
+03-06UT        1          4          3     
+06-09UT        1          5 (G1)     2     
+09-12UT        2          3          2     
+12-15UT        3          2          2     
+15-18UT        4          2          3     
+18-21UT        5 (G1)     3          3     
+21-00UT        5 (G1)     4          3     
+
+Rationale: G1 (Minor) geomagnetic storms are likely 06-07 April in
+response to anticipated CME arrival and related effects.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Apr 06-Apr 08 2022
+
+              Apr 06  Apr 07  Apr 08
+S1 or greater    5%      5%      5%
+
+Rationale: No S1 (Minor) or greater solar radiation storms are expected.
+No significant active region activity favorable for radiation storm
+production is forecast.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Apr 06-Apr 08 2022
+
+              Apr 06        Apr 07        Apr 08
+R1-R2           15%           15%           15%
+R3 or greater    1%            1%            1%
+
+Rationale: There is a slight chance of R1-R2 (Minor-Moderate radio
+blackouts) 06-08 April due primarily to the flare probabilities of
+Region 2978.

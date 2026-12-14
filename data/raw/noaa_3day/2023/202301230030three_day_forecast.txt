@@ -1,0 +1,53 @@
+Product: 3-Day Forecast
+Issued: 2023 Jan 23 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Jan 23-Jan 25 2023 is 3.67 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Jan 23-Jan 25 2023
+
+             Jan 23       Jan 24       Jan 25
+00-03UT       3.67         2.67         3.67     
+03-06UT       3.00         2.00         3.67     
+06-09UT       2.33         2.33         3.00     
+09-12UT       2.33         2.33         2.67     
+12-15UT       2.00         2.33         2.00     
+15-18UT       1.00         2.67         2.33     
+18-21UT       2.00         2.67         3.33     
+21-00UT       2.00         3.67         3.33     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jan 23-Jan 25 2023
+
+              Jan 23  Jan 24  Jan 25
+S1 or greater   10%     10%     10%
+
+Rationale: There is a slight chance for S1 (Minor) or greater solar
+radiation storms on Jan 23-25.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Jan 22 2023 1702 UTC.
+
+Radio Blackout Forecast for Jan 23-Jan 25 2023
+
+              Jan 23        Jan 24        Jan 25
+R1-R2           55%           55%           55%
+R3 or greater   10%           10%           10%
+
+Rationale: R1-R2 (Minor-Moderate) radio blackouts are likely, with a
+slight chance for R3 (Strong) or greater radio blackouts on Jan 23-25.

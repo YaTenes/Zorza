@@ -1,0 +1,55 @@
+Product: 3-Day Forecast
+Issued: 2023 May 07 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 6 (NOAA Scale
+G2).
+The greatest expected 3 hr Kp for May 07-May 09 2023 is 6.67 (NOAA Scale
+G3).
+
+NOAA Kp index breakdown May 07-May 09 2023
+
+             May 07       May 08       May 09
+00-03UT       2.00         6.00 (G2)    4.67 (G1)
+03-06UT       2.00         6.67 (G3)    4.33     
+06-09UT       1.67         5.67 (G2)    4.00     
+09-12UT       3.67         5.00 (G1)    3.67     
+12-15UT       4.67 (G1)    4.67 (G1)    3.33     
+15-18UT       4.67 (G1)    4.33         3.00     
+18-21UT       5.67 (G2)    4.00         3.33     
+21-00UT       5.67 (G2)    4.33         3.67     
+
+Rationale: G1-G2 (Minor-Moderate) geomagnetic storms are likely on 07
+May, G1-G3 (Minor-Strong) storms are likely on 08 May, and G1 (Minor)
+storms are likely on 09 May due to a combination of positive polarity CH
+HSS influences and the anticipated arrival of CMEs from 04 and 05 May.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for May 07-May 09 2023
+
+              May 07  May 08  May 09
+S1 or greater   15%     15%     15%
+
+Rationale: No S1 (Minor) or greater solar radiation storms are expected.
+No significant active region activity favorable for radiation storm
+production is forecast.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for May 07-May 09 2023
+
+              May 07        May 08        May 09
+R1-R2           55%           55%           55%
+R3 or greater   15%           15%           15%
+
+Rationale: Isolated R1-R2 (Minor-Moderate) radio blackouts are likely
+over 07-09 May.

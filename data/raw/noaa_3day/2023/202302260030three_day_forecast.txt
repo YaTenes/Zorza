@@ -1,0 +1,52 @@
+Product: 3-Day Forecast
+Issued: 2023 Feb 26 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Feb 26-Feb 28 2023 is 6.00 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown Feb 26-Feb 28 2023
+
+             Feb 26       Feb 27       Feb 28
+00-03UT       3.33         5.33 (G1)    4.67 (G1)
+03-06UT       2.33         6.00 (G2)    4.33     
+06-09UT       2.33         4.67 (G1)    4.00     
+09-12UT       2.33         4.33         4.00     
+12-15UT       2.33         3.67         3.00     
+15-18UT       3.33         3.33         3.00     
+18-21UT       4.33         3.33         3.00     
+21-00UT       5.33 (G1)    3.67         3.33     
+
+Rationale: G1 storms are likely on 26 and 28 Feb, and G2 storms are
+likely on 27 Feb, due to CH HSS influences and CME effects.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+above S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Feb 26-Feb 28 2023
+
+              Feb 26  Feb 27  Feb 28
+S1 or greater   99%     99%     99%
+
+Rationale: S1 solar radiation storm conditions are in progress.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R2 levels were observed over the past 24
+hours. The largest was at Feb 25 2023 1944 UTC.
+
+Radio Blackout Forecast for Feb 26-Feb 28 2023
+
+              Feb 26        Feb 27        Feb 28
+R1-R2           65%           65%           65%
+R3 or greater   15%           15%           15%
+
+Rationale: R1-R2 radio blackouts are likely, with a slight chance for R3
+or greater events, over 26-28 Feb.

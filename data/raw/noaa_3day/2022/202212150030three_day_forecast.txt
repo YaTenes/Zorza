@@ -1,0 +1,56 @@
+Product: 3-Day Forecast
+Issued: 2022 Dec 15 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Dec 15-Dec 17 2022 is 1.67 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Dec 15-Dec 17 2022
+
+             Dec 15       Dec 16       Dec 17
+00-03UT       1.67         1.67         1.67     
+03-06UT       1.67         1.33         1.33     
+06-09UT       1.33         1.33         1.33     
+09-12UT       1.33         1.33         1.33     
+12-15UT       1.00         1.33         1.33     
+15-18UT       1.33         1.33         1.33     
+18-21UT       1.67         1.67         1.67     
+21-00UT       1.67         1.67         1.67     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Dec 15-Dec 17 2022
+
+              Dec 15  Dec 16  Dec 17
+S1 or greater   10%     10%     10%
+
+Rationale: A slight chance for an S1 (Minor) solar radiation event will
+persist throughout the forecast period given the recent development and
+activity from Region 3165 coupled with its favorable physical location
+on the solar disk.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R2 levels were observed over the past 24
+hours. The largest was at Dec 14 2022 1442 UTC.
+
+Radio Blackout Forecast for Dec 15-Dec 17 2022
+
+              Dec 15        Dec 16        Dec 17
+R1-R2           75%           60%           50%
+R3 or greater   15%           10%           10%
+
+Rationale: R1-2 (Minor-Moderate) radio blackouts are expected to
+continue into 15 Dec. Thereafter, activity is anticipated to become less
+likely with a slight chance of R3 or greater (Strong-Extreme) remaining.

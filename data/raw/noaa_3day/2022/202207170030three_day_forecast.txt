@@ -1,0 +1,56 @@
+Product: 3-Day Forecast
+Issued: 2022 Jul 17 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Jul 17-Jul 19 2022 is 3 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Jul 17-Jul 19 2022
+
+            Jul 17     Jul 18     Jul 19
+00-03UT        2          3          2     
+03-06UT        3          2          2     
+06-09UT        2          2          3     
+09-12UT        2          2          2     
+12-15UT        2          2          2     
+15-18UT        2          2          2     
+18-21UT        3          2          2     
+21-00UT        2          3          2     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jul 17-Jul 19 2022
+
+              Jul 17  Jul 18  Jul 19
+S1 or greater   10%     10%      5%
+
+Rationale: A slight chance for S1 (Minor) solar radiation storms will be
+present 17-18 July mainly due to the favorable location of active
+regions 3053 and 3055, as well as growth noted in region 3056.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Jul 16 2022 1539 UTC.
+
+Radio Blackout Forecast for Jul 17-Jul 19 2022
+
+              Jul 17        Jul 18        Jul 19
+R1-R2           45%           45%           40%
+R3 or greater   10%           10%            5%
+
+Rationale: A chance for R1-2 (Minor-Moderate), with a slight chance for
+R3 (Strong), radio blackouts will persist through 18 July given the
+current active regions on the solar disk. Chances begin to decrease 19
+Jul as regions 3053 and 3055 rotate off the visible solar disk.

@@ -1,0 +1,56 @@
+Product: 3-Day Forecast
+Issued: 2022 May 05 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for May 05-May 07 2022 is 2 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown May 05-May 07 2022
+
+            May 05     May 06     May 07
+00-03UT        2          2          2     
+03-06UT        2          2          2     
+06-09UT        1          1          2     
+09-12UT        1          1          1     
+12-15UT        1          1          1     
+15-18UT        2          1          1     
+18-21UT        2          2          1     
+21-00UT        2          1          1     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for May 05-May 07 2022
+
+              May 05  May 06  May 07
+S1 or greater    5%      5%      5%
+
+Rationale: No S1 (Minor) or greater solar radiation storms are expected.
+No significant active region activity favorable for radiation storm
+production is forecast.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R2 levels were observed over the past 24
+hours. The largest was at May 04 2022 0859 UTC.
+
+Radio Blackout Forecast for May 05-May 07 2022
+
+              May 05        May 06        May 07
+R1-R2           55%           55%           55%
+R3 or greater   25%           25%           25%
+
+Rationale: Occasional R1-2 (Minor-Moderate) radio blackouts are likely,
+with a chance for isolated R3 or greater (Strong-Extreme) events,
+through 07 May as Region 3004 continues to develop, and a new active
+region makes its way onto the visible disk from the southeast limb.

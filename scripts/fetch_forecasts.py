@@ -9,6 +9,8 @@ Zasady:
 - Plik, który już mamy, nie jest pobierany drugi raz.
 - Serwer archiwum prosi (robots.txt, "Crawl-delay: 60") o minutę przerwy
   między zapytaniami, więc skrypt czeka 60 s między kolejnymi pobraniami.
+- Najpierw czytamy spis plików danego miesiąca i pobieramy tylko pliki, które
+  w nim są – nie pytamy osobno o każdy dzień z luki w archiwum.
 - Brakujące dni (archiwum NOAA ma luki) zapisujemy w missing.txt, żeby nie
   pytać o nie przy każdym uruchomieniu.
 """
@@ -16,6 +18,7 @@ Zasady:
 import argparse
 import datetime as dt
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -59,6 +62,15 @@ def download(url: str) -> bytes | None:
         if err.code == 404:
             return None
         raise
+
+
+def list_month(year: int, month: int) -> set:
+    """Nazwy plików z wydania 00:30 widoczne w spisie danego miesiąca archiwum.
+    Pusty zbiór, gdy archiwum nie ma takiego miesiąca (404)."""
+    html = download(f"{ARCHIVE}{year}/{month:02d}/")
+    if html is None:
+        return set()
+    return set(re.findall(r'href="(\d{8}0030three_day_forecast\.txt)"', html.decode("utf-8", errors="replace")))
 
 
 def fetch_current() -> None:
@@ -109,31 +121,57 @@ def main() -> int:
     missing = load_missing()
     days = [start + dt.timedelta(days=i) for i in range((end - start).days + 1)]
     todo = [d for d in days if not local_path(d).exists() and file_name(d) not in missing]
-    print(f"Zakres {start} – {end}: {len(days)} dni, do pobrania {len(todo)} "
-          f"(ok. {len(todo)} min z powodu przerw).", flush=True)
+    months = sorted({(d.year, d.month) for d in todo})
+    print(f"Zakres {start} – {end}: {len(days)} dni, do sprawdzenia {len(todo)} "
+          f"w {len(months)} mies. (najwyżej ok. {len(todo) + len(months)} min z powodu przerw).", flush=True)
 
     got = lost = 0
-    for i, day in enumerate(todo):
-        if i:
+    first = True
+
+    def polite_pause():
+        # Minuta przerwy przed KAŻDYM zapytaniem do archiwum (poza pierwszym).
+        nonlocal first
+        if not first:
             time.sleep(CRAWL_DELAY)
+        first = False
+
+    def remember_missing(day: dt.date) -> None:
+        # Dzisiejszego / wczorajszego pliku może jeszcze nie być w archiwum – tych nie zapamiętujemy jako brak.
+        if (today - day).days > 3:
+            with MISSING.open("a", encoding="utf-8") as fh:
+                fh.write(file_name(day) + "\n")
+
+    for year, month in months:
+        month_days = [d for d in todo if (d.year, d.month) == (year, month)]
+        # Najpierw spis plików miesiąca: jedno zapytanie zamiast pytania o każdy brakujący dzień osobno.
+        polite_pause()
         try:
-            content = download(remote_url(day))
+            listing = list_month(year, month)
         except (urllib.error.URLError, TimeoutError) as err:
-            print(f"{day}  BŁĄD SIECI: {err} – spróbuję przy następnym uruchomieniu", flush=True)
+            print(f"{year}-{month:02d}  BŁĄD SIECI przy spisie plików: {err} – spróbuję przy następnym uruchomieniu", flush=True)
             continue
-        if content is None:
-            # Dzisiejszego / wczorajszego pliku może jeszcze nie być w archiwum – tych nie zapamiętujemy jako brak.
-            if (today - day).days > 3:
-                with MISSING.open("a", encoding="utf-8") as fh:
-                    fh.write(file_name(day) + "\n")
-            print(f"{day}  brak w archiwum", flush=True)
-            lost += 1
-            continue
-        path = local_path(day)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(content)
-        print(f"{day}  OK ({len(content)} B)", flush=True)
-        got += 1
+        for day in month_days:
+            if file_name(day) not in listing:
+                remember_missing(day)
+                print(f"{day}  brak w archiwum", flush=True)
+                lost += 1
+                continue
+            polite_pause()
+            try:
+                content = download(remote_url(day))
+            except (urllib.error.URLError, TimeoutError) as err:
+                print(f"{day}  BŁĄD SIECI: {err} – spróbuję przy następnym uruchomieniu", flush=True)
+                continue
+            if content is None:
+                remember_missing(day)
+                print(f"{day}  brak w archiwum", flush=True)
+                lost += 1
+                continue
+            path = local_path(day)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(content)
+            print(f"{day}  OK ({len(content)} B)", flush=True)
+            got += 1
 
     print(f"Gotowe: pobrano {got}, brak w archiwum {lost}.", flush=True)
     return 0

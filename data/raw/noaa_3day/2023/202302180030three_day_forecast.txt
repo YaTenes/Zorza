@@ -1,0 +1,53 @@
+Product: 3-Day Forecast
+Issued: 2023 Feb 18 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Feb 18-Feb 20 2023 is 6.00 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown Feb 18-Feb 20 2023
+
+             Feb 18       Feb 19       Feb 20
+00-03UT       6.00 (G2)    3.33         2.67     
+03-06UT       5.33 (G1)    2.33         2.67     
+06-09UT       4.00         4.00         2.33     
+09-12UT       3.33         4.00         2.00     
+12-15UT       3.00         3.33         1.33     
+15-18UT       2.33         1.67         1.00     
+18-21UT       3.00         1.67         2.00     
+21-00UT       3.67         2.67         2.33     
+
+Rationale: G1 (Minor) and G2 (Moderate) geomagnetic storms are likely on
+18 Feb due to the possible CME effects.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Feb 18-Feb 20 2023
+
+              Feb 18  Feb 19  Feb 20
+S1 or greater   15%     15%     15%
+
+Rationale: This is a slight chance for S1 (Minor) or greater solar
+radiation storms through 18-20 Feb due to the complexity of Region 3229.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R3 levels were observed over the past 24
+hours. The largest was at Feb 17 2023 2016 UTC.
+
+Radio Blackout Forecast for Feb 18-Feb 20 2023
+
+              Feb 18        Feb 19        Feb 20
+R1-R2           50%           50%           50%
+R3 or greater   15%           15%           15%
+
+Rationale: There is a chance for moderate (R1-R2, Minor-Moderate) flares
+with a slight chance for X-class (R3-Strong) flares on 18-20 Feb.

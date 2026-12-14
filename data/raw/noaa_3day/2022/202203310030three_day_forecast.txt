@@ -1,0 +1,57 @@
+Product: 3-Day Forecast
+Issued: 2022 Mar 31 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Mar 31-Apr 02 2022 is 7 (NOAA Scale
+G3).
+
+NOAA Kp index breakdown Mar 31-Apr 02 2022
+
+            Mar 31     Apr 01     Apr 02
+00-03UT        7 (G3)     5 (G1)     3     
+03-06UT        6 (G2)     6 (G2)     2     
+06-09UT        6 (G2)     4          3     
+09-12UT        5 (G1)     4          2     
+12-15UT        5 (G1)     4          2     
+15-18UT        4          3          2     
+18-21UT        4          3          2     
+21-00UT        5 (G1)     4          2     
+
+Rationale: G3 (Strong) geomagnetic storms are expected on 31 Mar with
+the arrival of back-to-back CMEs that erupted from the Sun on 28 Mar.
+G1-G2 (Minor-Moderate) storms are expected to persist into 01 Apr.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Mar 31-Apr 02 2022
+
+              Mar 31  Apr 01  Apr 02
+S1 or greater   75%     50%     25%
+
+Rationale: S1 (Minor) or greater solar radiation storms are expected on
+31 Mar. A chance remains for additional solar radiation storms on 01-02
+Apr.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R3 levels were observed over the past 24
+hours. The largest was at Mar 30 2022 1737 UTC.
+
+Radio Blackout Forecast for Mar 31-Apr 02 2022
+
+              Mar 31        Apr 01        Apr 02
+R1-R2           50%           35%           35%
+R3 or greater   10%           10%           10%
+
+Rationale: R1-R2 (Minor-Moderate) radio blackouts are likely on 31 Mar
+with persistent flare activity from Region 2975. There is a slight
+chance for additional R3 (Strong) radio blackouts all three days of the
+forecast (31 Mar-02 Apr).

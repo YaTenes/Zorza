@@ -1,0 +1,57 @@
+Product: 3-Day Forecast
+Issued: 2023 Jul 15 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 4 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Jul 15-Jul 17 2023 is 4.67 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Jul 15-Jul 17 2023
+
+             Jul 15       Jul 16       Jul 17
+00-03UT       4.67 (G1)    3.00         2.33     
+03-06UT       4.33         3.67         1.67     
+06-09UT       4.00         2.00         1.33     
+09-12UT       3.33         2.00         1.00     
+12-15UT       2.33         2.00         1.00     
+15-18UT       2.00         2.33         1.00     
+18-21UT       3.33         2.67         1.33     
+21-00UT       3.67         3.00         1.67     
+
+Rationale: G1 (Minor) geomagnetic storming is likely in intermittent
+periods over the course of 15 Jul in response to CME effects in
+combination with the onset of a negative polarity CH HSS.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jul 15-Jul 17 2023
+
+              Jul 15  Jul 16  Jul 17
+S1 or greater   10%     10%     10%
+
+Rationale: There is a slight chance for a solar radiation storm
+(S1/Minor) through 17 Jul primarily due to the flare potential, CME
+history, and physical location of AR 3363.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Jul 14 2023 0936 UTC.
+
+Radio Blackout Forecast for Jul 15-Jul 17 2023
+
+              Jul 15        Jul 16        Jul 17
+R1-R2           50%           50%           50%
+R3 or greater   10%           10%           10%
+
+Rationale: There is a chance for M-class flares (R1-R2/Minor-Moderate
+radio blackouts) and a slight chance for an isolated X-class flare
+(R3/Strong radio blackout) through 17 Jul primarily in response to
+Regions 3363 and 3372.

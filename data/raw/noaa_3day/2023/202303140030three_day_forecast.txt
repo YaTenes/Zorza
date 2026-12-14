@@ -1,0 +1,55 @@
+Product: 3-Day Forecast
+Issued: 2023 Mar 14 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 1 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Mar 14-Mar 16 2023 is 5.33 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Mar 14-Mar 16 2023
+
+             Mar 14       Mar 15       Mar 16
+00-03UT       2.00         5.00 (G1)    5.00 (G1)
+03-06UT       2.33         4.67 (G1)    5.33 (G1)
+06-09UT       2.00         4.00         3.67     
+09-12UT       2.00         3.00         3.00     
+12-15UT       2.33         3.67         3.67     
+15-18UT       2.33         2.33         2.33     
+18-21UT       3.33         3.00         2.67     
+21-00UT       4.33         4.00         3.00     
+
+Rationale: G1 (Minor) geomagnetic storms are expected on 15-16 Mar in
+response to numerous CMEs that erupted from the Sun over the last
+several days.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+above S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Mar 14-Mar 16 2023
+
+              Mar 14  Mar 15  Mar 16
+S1 or greater   25%      1%      1%
+
+Rationale: There is a chance for an S1 (Minor) solar radiation storm on
+14 Mar. Levels remain above background levels with the event that began
+on 13 Mar, and only a small increase would push 10 MeV protons back
+above the S1 warning threshold.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Mar 14-Mar 16 2023
+
+              Mar 14        Mar 15        Mar 16
+R1-R2            5%            5%           10%
+R3 or greater    1%            1%            1%
+
+Rationale: There is a slight chance for R1-R2 (Minor-Moderate) radio
+blackouts for the next three days (14-16 Mar).

@@ -78,7 +78,11 @@ function renderStatus(data) {
   const status = document.getElementById("status");
   status.innerHTML = "";
   const items = [
-    `Sprawdzone prognozy NOAA: wydane ${fmtDay(new Date(p.first_issue))} – ${fmtDay(new Date(p.last_issue))}`,
+    `Sprawdzone prognozy NOAA: wydane ${fmtDay(new Date(p.first_issue))} – ${fmtDay(new Date(p.last_issue))}` +
+      ` (${p.forecasts} ${plural(p.forecasts, "dzień", "dni", "dni")}` +
+      (data.missing_forecast_days.length
+        ? `; w archiwum NOAA brakuje ${data.missing_forecast_days.length} ${plural(data.missing_forecast_days.length, "dnia", "dni", "dni")})`
+        : ")"),
     `Ostatni pomiar Kp (GFZ): ${intervalLabel(new Date(last.time))}${last.source === "nowcast" ? " (wstępny)" : ""}`,
     `Dane przeliczone: ${fmtDay(generated)}`,
   ];
@@ -326,7 +330,10 @@ function renderShield(data, lead, animate) {
   const fmtMonth = pl.utcFormat("%b");
   const xAxis = d3.axisBottom(x).tickSizeOuter(0);
   if (long) {
-    xAxis.ticks(d3.utcMonth.every(narrow ? 6 : 3)).tickFormat((d, i) => {
+    // Przy kilku latach danych podpis co kwartał byłby za gęsty – wtedy co pół roku (na telefonie co rok).
+    const years = (t1 - t0) / (365.25 * 86400000);
+    const step = years > 2 ? (narrow ? 12 : 6) : (narrow ? 6 : 3);
+    xAxis.ticks(d3.utcMonth.every(step)).tickFormat((d, i) => {
       const year = String(d.getUTCFullYear());
       if (d.getUTCMonth() === 0) return year;
       return i === 0 ? `${fmtMonth(d)} ${year}` : fmtMonth(d);   // pierwszy podpis zawsze z rokiem

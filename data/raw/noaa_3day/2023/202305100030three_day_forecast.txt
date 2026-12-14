@@ -1,0 +1,65 @@
+Product: 3-Day Forecast
+Issued: 2023 May 10 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 5 (NOAA Scale
+G1).
+The greatest expected 3 hr Kp for May 10-May 12 2023 is 5.67 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown May 10-May 12 2023
+
+             May 10       May 11       May 12
+00-03UT       5.67 (G2)    5.33 (G1)    3.67     
+03-06UT       5.33 (G1)    5.00 (G1)    3.00     
+06-09UT       4.67 (G1)    4.67 (G1)    2.33     
+09-12UT       3.67         4.33         2.00     
+12-15UT       3.33         3.00         1.67     
+15-18UT       3.33         3.67         2.33     
+18-21UT       3.67         3.33         3.33     
+21-00UT       4.33         2.67         3.67     
+
+Rationale: G2 (Moderate) storm levels are likely on 10 May as effects
+from the apparent arrival of the 7 May CME persist. Dependent upon the
+CME trajectory, there is a slight, and decreasing chance of G3 (Strong)
+levels associated with the CME effects. G1 (Minor) storms are currently
+anticipated on 11 May as CME influences continue; however, based on our
+analysis of the most recent M4 flare associated CME - this forecast may
+be upgraded. Currently, we anticipate active conditions on 12 May, but
+any CME influences from the most recent CME could continue and these
+levels may be upgraded accordingly as well.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+above S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for May 10-May 12 2023
+
+              May 10  May 11  May 12
+S1 or greater   50%     25%     20%
+
+Rationale: The re-enhancement in the greater than 10 MeV proton flux,
+due to recent CME activity and 7 May CME arrival, is expected to
+continue through at least midday on 10 May. A decreased chance of any
+subsequent event exists on 11 May, decreasing to a slight chance on 12
+May.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R2 levels were observed over the past 24
+hours. The largest was at May 09 2023 0354 UTC.
+
+Radio Blackout Forecast for May 10-May 12 2023
+
+              May 10        May 11        May 12
+R1-R2           65%           60%           60%
+R3 or greater   20%           20%           20%
+
+Rationale: Solar activity is likely to be moderate with a continuing
+likelihood of M-class flares (R1-R2; Minor-Moderate) and slight chance
+of X-class flares (R3; Strong) 10-12 May due primarily to the enhanced
+flare potential of Region 3296.

@@ -1,0 +1,56 @@
+Product: 3-Day Forecast
+Issued: 2023 Apr 28 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 4 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Apr 28-Apr 30 2023 is 5.00 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Apr 28-Apr 30 2023
+
+             Apr 28       Apr 29       Apr 30
+00-03UT       4.00         3.67         3.67     
+03-06UT       5.00 (G1)    3.33         3.00     
+06-09UT       4.00         3.33         2.33     
+09-12UT       4.67 (G1)    3.00         2.00     
+12-15UT       3.33         3.00         1.33     
+15-18UT       2.33         2.00         2.33     
+18-21UT       3.67         2.67         3.00     
+21-00UT       2.67         3.33         3.00     
+
+Rationale: G1 (Minor) geomagnetic storming is likely 28 Apr due to
+combined effects from negative polarity CH HSS and the 24 Apr CME
+influences.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Apr 28-Apr 30 2023
+
+              Apr 28  Apr 29  Apr 30
+S1 or greater    5%      5%      5%
+
+Rationale: No S1 (Minor) or greater solar radiation storms are expected.
+No significant active region activity favorable for radiation storm
+production is forecast.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Apr 27 2023 1114 UTC.
+
+Radio Blackout Forecast for Apr 28-Apr 30 2023
+
+              Apr 28        Apr 29        Apr 30
+R1-R2           25%           25%           25%
+R3 or greater    1%            1%            1%
+
+Rationale: A chance for R1-2 (Minor-Moderate) radio blackouts will
+persist through 29 Apr primarily due to the potential and development
+presented by AR 3288.

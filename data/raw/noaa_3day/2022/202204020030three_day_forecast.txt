@@ -1,0 +1,54 @@
+Product: 3-Day Forecast
+Issued: 2022 Apr 02 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 4 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Apr 02-Apr 04 2022 is 4 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Apr 02-Apr 04 2022
+
+            Apr 02     Apr 03     Apr 04
+00-03UT        4          2          3     
+03-06UT        3          2          2     
+06-09UT        3          2          2     
+09-12UT        3          3          2     
+12-15UT        2          3          2     
+15-18UT        2          3          2     
+18-21UT        2          4          2     
+21-00UT        2          4          3     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Apr 02-Apr 04 2022
+
+              Apr 02  Apr 03  Apr 04
+S1 or greater   50%     50%     25%
+
+Rationale: There is a chance for S1 (Minor) solar radiation storms on
+Apr 02-04 due to potential flare activity from Region 2975.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Apr 02-Apr 04 2022
+
+              Apr 02        Apr 03        Apr 04
+R1-R2           75%           75%           35%
+R3 or greater   30%           30%            5%
+
+Rationale: R1-R2 (Minor-Moderate) levels are expected, with a chance for
+R3 (strong) or greater, on Apr 02-03 due to flare potential of Regions
+2975, 2978, and 2981. There is a chance for R1-R2 (Minor-Moderate) radio
+blackouts on Apr 04 after Region 2975 rotates beyond the west limb.

@@ -1,0 +1,55 @@
+Product: 3-Day Forecast
+Issued: 2022 May 06 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for May 06-May 08 2022 is 3 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown May 06-May 08 2022
+
+            May 06     May 07     May 08
+00-03UT        1          2          2     
+03-06UT        2          2          3     
+06-09UT        1          2          3     
+09-12UT        1          1          2     
+12-15UT        1          1          1     
+15-18UT        1          2          1     
+18-21UT        2          2          1     
+21-00UT        2          3          1     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for May 06-May 08 2022
+
+              May 06  May 07  May 08
+S1 or greater   10%     10%     10%
+
+Rationale: A slight chance for S1 (Minor) solar radiation storms exists
+through 08 May as Region 3004 traverses the western half of the solar
+disk.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at May 05 2022 1410 UTC.
+
+Radio Blackout Forecast for May 06-May 08 2022
+
+              May 06        May 07        May 08
+R1-R2           70%           70%           70%
+R3 or greater   25%           25%           25%
+
+Rationale: R1-2 (Minor-Moderate) radio blackouts are likely with a
+chance for isolated R3 or greater (Strong-Extreme) events through 08 May
+due to the history and development of Regions 3004 and 3006.

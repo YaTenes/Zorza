@@ -1,0 +1,54 @@
+Product: 3-Day Forecast
+Issued: 2022 Nov 17 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 1 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Nov 17-Nov 19 2022 is 4.33 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Nov 17-Nov 19 2022
+
+             Nov 17       Nov 18       Nov 19
+00-03UT       0.33         1.33         2.00     
+03-06UT       1.33         1.67         2.00     
+06-09UT       1.33         3.00         2.00     
+09-12UT       1.33         2.67         2.33     
+12-15UT       1.33         2.33         2.33     
+15-18UT       1.33         3.00         3.33     
+18-21UT       1.67         2.67         4.00     
+21-00UT       1.67         2.33         4.33     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected. No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Nov 17-Nov 19 2022
+
+              Nov 17  Nov 18  Nov 19
+S1 or greater   10%      5%      1%
+
+Rationale: There is a slight chance for S1 (Minor) or greater solar
+radiation storms through 18 Nov.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Nov 17-Nov 19 2022
+
+              Nov 17        Nov 18        Nov 19
+R1-R2           35%           25%            5%
+R3 or greater   10%            5%            1%
+
+Rationale: There is a chance for R1-R2 (Minor-Moderate) radio blackouts
+through 18 Nov, decreasing to a slight chance by 19 Nov as Region 3140
+rotates off the visible disk. There is also a slight chance of observing
+R3 or greater radio blackout through 18 Nov.

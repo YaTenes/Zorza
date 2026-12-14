@@ -1,0 +1,57 @@
+Product: 3-Day Forecast
+Issued: 2023 Feb 19 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Feb 19-Feb 21 2023 is 5.00 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Feb 19-Feb 21 2023
+
+             Feb 19       Feb 20       Feb 21
+00-03UT       4.00         4.00         4.00     
+03-06UT       3.00         3.00         3.67     
+06-09UT       3.00         3.00         2.67     
+09-12UT       1.00         4.00         3.00     
+12-15UT       1.00         5.00 (G1)    2.00     
+15-18UT       1.00         4.00         1.00     
+18-21UT       4.00         3.00         1.33     
+21-00UT       4.00         3.67         2.00     
+
+Rationale: Quiet to active conditions on 19 Feb are likely to increase
+to G1 (Minor) geomagnetic storm levels, with a chance of G2 (Moderate),
+on 20 Feb due to the anticipated arrival of a CME that left the Sun on
+20 Feb. Active conditions are again likely on 21 Feb as CME influence
+wanes.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Feb 19-Feb 21 2023
+
+              Feb 19  Feb 20  Feb 21
+S1 or greater   25%     15%     15%
+
+Rationale: There is a chance for a greater than 10 MeV proton event
+(above S1-Minor) on 19 Feb and a slight chance on 20-21 Feb due to a
+possible relativistic proton flux enhancements from Region 3229.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Feb 19-Feb 21 2023
+
+              Feb 19        Feb 20        Feb 21
+R1-R2           50%           50%           50%
+R3 or greater   15%           15%           15%
+
+Rationale: Solar activity is expected to be low with a chance for
+M-class flares (R1-R2, Minor-Moderate) and a slight chance for X-class
+(R3-Strong) flares on 19-21 Feb.

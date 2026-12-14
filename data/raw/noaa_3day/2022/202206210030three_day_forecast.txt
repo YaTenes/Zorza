@@ -1,0 +1,54 @@
+Product: 3-Day Forecast
+Issued: 2022 Jun 21 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Jun 21-Jun 23 2022 is 4 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Jun 21-Jun 23 2022
+
+            Jun 21     Jun 22     Jun 23
+00-03UT        2          2          2     
+03-06UT        2          1          1     
+06-09UT        1          1          1     
+09-12UT        1          1          1     
+12-15UT        1          1          2     
+15-18UT        1          1          3     
+18-21UT        1          2          4     
+21-00UT        2          2          4     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jun 21-Jun 23 2022
+
+              Jun 21  Jun 22  Jun 23
+S1 or greater   10%      5%      5%
+
+Rationale: A slight chance for S1 (Minor) solar radiation storms will
+continue through 21 Jun mainly due to the favorable location of a few
+active regions located on the western limb.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Jun 21-Jun 23 2022
+
+              Jun 21        Jun 22        Jun 23
+R1-R2           30%           25%           25%
+R3 or greater   10%            5%            5%
+
+Rationale: A chance for R1-2 (Minor-Moderate) radio blackouts will exist
+through the forecast period primarily due to the potential of Region
+3038.

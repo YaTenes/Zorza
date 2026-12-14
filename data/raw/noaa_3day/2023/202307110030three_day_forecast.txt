@@ -1,0 +1,60 @@
+Product: 3-Day Forecast
+Issued: 2023 Jul 11 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Jul 11-Jul 13 2023 is 3.67 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown Jul 11-Jul 13 2023
+
+             Jul 11       Jul 12       Jul 13
+00-03UT       1.67         1.67         3.33     
+03-06UT       1.33         1.33         3.67     
+06-09UT       1.33         1.67         3.67     
+09-12UT       1.33         1.67         3.00     
+12-15UT       1.33         2.00         2.67     
+15-18UT       1.33         3.33         2.00     
+18-21UT       1.67         3.67         2.00     
+21-00UT       1.67         3.67         2.33     
+
+Rationale: Potential CME shock influences that may materialize on 12 Jul
+have a slight chance of increasing geomagnetic storm conditions to G1
+(Minor) levels. This potential extends into 13 July, with a chance of G1
+levels due to CH HSS effects and any lingering CME shock arrival
+influences.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jul 11-Jul 13 2023
+
+              Jul 11  Jul 12  Jul 13
+S1 or greater   10%     10%     10%
+
+Rationale: A slight chance exists of an S1 Minor solar radiation storm
+due primarily to the mildly enhanced proton flux state and the slight
+risk of a solar energetic proton event from increasingly favorably
+located Region 3361.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Jul 10 2023 0355 UTC.
+
+Radio Blackout Forecast for Jul 11-Jul 13 2023
+
+              Jul 11        Jul 12        Jul 13
+R1-R2           40%           40%           35%
+R3 or greater   10%           10%           10%
+
+Rationale: There is a chance for an isolated R1/R2 - Minor/Moderate)
+radio blackout, and slight chance of an R3 - Strong) event 11-13
+Jul, due primarily to the combined flare probabilities of mainly Regions
+3366, 3361, and 3367.

@@ -1,0 +1,55 @@
+Product: 3-Day Forecast
+Issued: 2022 Jul 13 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 5 (NOAA Scale
+G1).
+The greatest expected 3 hr Kp for Jul 13-Jul 15 2022 is 5 (NOAA Scale
+G1).
+
+NOAA Kp index breakdown Jul 13-Jul 15 2022
+
+            Jul 13     Jul 14     Jul 15
+00-03UT        4          4          2     
+03-06UT        4          3          2     
+06-09UT        5 (G1)     3          2     
+09-12UT        4          2          2     
+12-15UT        4          2          2     
+15-18UT        3          1          2     
+18-21UT        3          2          2     
+21-00UT        4          3          3     
+
+Rationale: G1 (Minor) storm conditions are again likely on 13 Jul in
+response to additional positive polarity CH HSS influences.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Jul 13-Jul 15 2022
+
+              Jul 13  Jul 14  Jul 15
+S1 or greater   10%     10%     10%
+
+Rationale: No S1 (Minor) or greater solar radiation storms are expected.
+No significant active region activity favorable for radiation storm
+production is forecast.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Jul 13-Jul 15 2022
+
+              Jul 13        Jul 14        Jul 15
+R1-R2           40%           40%           40%
+R3 or greater   15%           15%           15%
+
+Rationale: There is a chance for M-class flares (R1-R2, Minor-Moderate
+radio blackouts) and a slight chance for X-flares (R3 Strong or greater
+radio blackouts) on 13-15 Jul due to multiple complex spot regions on
+the visible disk.

@@ -1,0 +1,58 @@
+Product: 3-Day Forecast
+Issued: 2022 May 12 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for May 12-May 14 2022 is 3 (below NOAA
+Scale levels).
+
+NOAA Kp index breakdown May 12-May 14 2022
+
+            May 12     May 13     May 14
+00-03UT        3          2          2     
+03-06UT        2          2          3     
+06-09UT        2          1          3     
+09-12UT        2          1          3     
+12-15UT        1          2          2     
+15-18UT        2          2          2     
+18-21UT        2          2          2     
+21-00UT        2          3          2     
+
+Rationale: No G1 (Minor) or greater geomagnetic storms are expected.  No
+significant transient or recurrent solar wind features are forecast.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for May 12-May 14 2022
+
+              May 12  May 13  May 14
+S1 or greater   20%      5%      5%
+
+Rationale: A slight chance for S1 (Minor) solar radiation storms exists
+for 12 May due to an already enhanced 10 MeV proton environment
+resulting from activity from beyond the western limb of the solar disk.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at May 11 2022 1858 UTC.
+
+Radio Blackout Forecast for May 12-May 14 2022
+
+              May 12        May 13        May 14
+R1-R2           55%           50%           50%
+R3 or greater   20%           15%           15%
+
+Rationale: R1-2 (Minor-Moderate) radio blackouts are likely to continue
+12 May with a slight chance for an isolated R3 (Strong) radio blackout
+due to limb activity and the ongoing development of Region 3007.
+Probabilities decrease slightly to a chance for R1-2 (Minor-Moderate)
+radio blackouts with a slight chance for an isolated R3 (Strong) radio
+blackout for 13-14 May as western limb activity settles.

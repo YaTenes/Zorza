@@ -1,0 +1,53 @@
+Product: 3-Day Forecast
+Issued: 2023 Apr 23 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 3 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Apr 23-Apr 25 2023 is 6.33 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown Apr 23-Apr 25 2023
+
+             Apr 23       Apr 24       Apr 25
+00-03UT       2.67         5.00 (G1)    4.00     
+03-06UT       2.00         6.33 (G2)    3.67     
+06-09UT       1.67         4.67 (G1)    3.33     
+09-12UT       1.33         4.00         2.67     
+12-15UT       1.33         4.67 (G1)    2.33     
+15-18UT       2.33         3.33         2.00     
+18-21UT       3.00         3.33         2.33     
+21-00UT       5.00 (G1)    3.67         2.67     
+
+Rationale: G1 (Minor) storm levels are likely on 23 Apr with the onset
+of CME activity followed by G1-G2 (Minor-Moderate) geomagnetic storm
+conditions on 24 Apr with the passage of the 21 Apr CME.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Apr 23-Apr 25 2023
+
+              Apr 23  Apr 24  Apr 25
+S1 or greater   15%     15%     15%
+
+Rationale: There is a slight chance for the greater than 10 MeV proton
+flux to reach the S1 (Minor) threshold on 22-24 Apr.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+No radio blackouts were observed over the past 24 hours.
+
+Radio Blackout Forecast for Apr 23-Apr 25 2023
+
+              Apr 23        Apr 24        Apr 25
+R1-R2           35%           35%           35%
+R3 or greater    1%            1%            1%
+
+Rationale: There is a chance for R1-R2 (Minor-Moderate) radio blackouts
+on 22-24 Apr.

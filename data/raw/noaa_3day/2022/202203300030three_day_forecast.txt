@@ -1,0 +1,61 @@
+Product: 3-Day Forecast
+Issued: 2022 Mar 30 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 2 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Mar 30-Apr 01 2022 is 7 (NOAA Scale
+G3).
+
+NOAA Kp index breakdown Mar 30-Apr 01 2022
+
+            Mar 30     Mar 31     Apr 01
+00-03UT        2          7 (G3)     5 (G1)
+03-06UT        2          6 (G2)     6 (G2)
+06-09UT        2          6 (G2)     4     
+09-12UT        2          5 (G1)     4     
+12-15UT        2          5 (G1)     4     
+15-18UT        2          4          3     
+18-21UT        4          4          3     
+21-00UT        5 (G1)     4          4     
+
+Rationale: Significant enhancements in the solar wind environment are
+anticipated late on 30 Mar/early on 31 Mar due to the arrival of the 28
+Mar CMEs. Storm levels are expected to be at their highest the first
+half of 31 Mar. G3 (Strong) storming is likely along with several
+periods of G1-G2 (Minor-Moderate) storming.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+below S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Mar 30-Apr 01 2022
+
+              Mar 30  Mar 31  Apr 01
+S1 or greater   20%     15%     10%
+
+Rationale: There is a slight chance for S1 (Minor) solar radiation
+storms for the next three days (30 Mar - 01 Apr). The greatest
+likelihood of occurrence for radiation storms is on 30 Mar since 10 MeV
+protons are still somewhat elevated above background levels from a
+radiation storm that peaked on 28 Mar.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Mar 29 2022 0111 UTC.
+
+Radio Blackout Forecast for Mar 30-Apr 01 2022
+
+              Mar 30        Mar 31        Apr 01
+R1-R2           50%           35%           35%
+R3 or greater   10%            5%            5%
+
+Rationale: There is a chance for R1-R2 (Minor-Moderate) radio blackouts
+on 30 Mar - 01 Apr as a result of persistent flare activity from Region
+2975. There is also a slight chance for R3 (Strong) or greater radio
+blackouts all three days.

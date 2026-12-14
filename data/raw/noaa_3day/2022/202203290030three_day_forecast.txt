@@ -1,0 +1,55 @@
+Product: 3-Day Forecast
+Issued: 2022 Mar 29 0030 UTC
+Prepared by the U.S. Dept. of Commerce, NOAA, Space Weather Prediction
+Center
+
+A. NOAA Geomagnetic Activity Observation and Forecast
+
+The greatest observed 3 hr Kp over the past 24 hours was 4 (below NOAA
+Scale levels).
+The greatest expected 3 hr Kp for Mar 29-Mar 31 2022 is 6 (NOAA Scale
+G2).
+
+NOAA Kp index breakdown Mar 29-Mar 31 2022
+
+            Mar 29     Mar 30     Mar 31
+00-03UT        3          2          4     
+03-06UT        3          1          6 (G2)
+06-09UT        2          1          5 (G1)
+09-12UT        1          1          4     
+12-15UT        1          1          3     
+15-18UT        1          2          3     
+18-21UT        2          2          3     
+21-00UT        2          3          4     
+
+Rationale: G2 (Moderate) geomagnetic storming is likely to begin early
+31 Mar with the arrival of the 28 Mar CME.
+
+B. NOAA Solar Radiation Activity Observation and Forecast
+
+Solar radiation, as observed by NOAA GOES-16 over the past 24 hours, was
+above S-scale storm level thresholds.
+
+Solar Radiation Storm Forecast for Mar 29-Mar 31 2022
+
+              Mar 29  Mar 30  Mar 31
+S1 or greater   99%     15%     15%
+
+Rationale: S1 (Minor) solar radiation storming is expected to continue
+into the early part of 29 Mar. A slight chance for S1 (Minor) levels
+will continue thereafter and through 31 Mar.
+
+C. NOAA Radio Blackout Activity and Forecast
+
+Radio blackouts reaching the R1 levels were observed over the past 24
+hours. The largest was at Mar 28 2022 1129 UTC.
+
+Radio Blackout Forecast for Mar 29-Mar 31 2022
+
+              Mar 29        Mar 30        Mar 31
+R1-R2           35%           30%           30%
+R3 or greater   10%            5%            5%
+
+Rationale: There is a chance for R1-2 (Minor-Moderate) radio blackouts
+all three days due mainly to the potential and persistence of region
+2975.
