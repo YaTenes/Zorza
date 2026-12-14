@@ -6,6 +6,8 @@
 //   (szerokość geomagnetyczna), np. Kp 0 → ok. 66°, Kp 5 → ok. 56°, Kp 9 → ok. 48°,
 // - prawdziwy owal nie jest okręgiem (po stronie dziennej leży bliżej bieguna) i zmienia się z minuty na minutę.
 
+import { createGlobe3D } from "./globe3d.js";
+
 const d3 = window.d3;
 
 export const GEOMAG_POLE = [-72.7, 80.8];           // [długość, szerokość] – biegun geomagnetyczny północny
@@ -148,7 +150,10 @@ function renderDetails(el, recent, intervalLabel) {
       geomagnetycznego (ok. 80,8° N, 72,7° W), którego brzeg leży na szerokości geomagnetycznej 66,5° − 2,05° × Kp.
       Prawdziwy owal nie jest okręgiem i zmienia się z minuty na minutę. To, czy zorzę widać nad danym miejscem,
       zależy też od zachmurzenia, ciemności nieba i pory dnia.</p>
-    <p><strong>Kontury lądów:</strong> Natural Earth (domena publiczna).</p>`;
+    <p><strong>Glob 3D:</strong> zdjęcia NASA Earth Observatory – Blue Marble: Next Generation (grudzień 2004, Reto Stöckli)
+      i Earth at Night / Black Marble 2016 (domena publiczna), zmniejszone przez nas. Granicę dnia i nocy liczymy
+      z przybliżonego położenia Słońca w środku ostatniego przedziału pomiaru (dokładność kilka stopni).
+      <strong>Wersja płaska</strong> (gdy przeglądarka nie obsługuje WebGL): kontury lądów Natural Earth (domena publiczna).</p>`;
 }
 
 // ---------- Start sekcji ----------
@@ -200,11 +205,24 @@ export async function setupNow(data, { intervalLabel, whenVisible, onResize, red
   globe.setKp(0);
   show(last.k);
   globe.setKp(0);
-  whenVisible(globeEl, (animate) => {
-    if (!animate) { globe.setKp(current / 3); return; }
+  let is3d = false;
+  whenVisible(globeEl, async (animate) => {
+    // Próba zamiany płaskiego globu na 3D (zdjęcia NASA wczytujemy dopiero teraz).
+    const g3 = await createGlobe3D(globeEl, {
+      pole: GEOMAG_POLE, ovalEdge, ovalWidth, place: POLAND,
+      sunTime: new Date(lastStart.getTime() + 1.5 * 3600 * 1000),   // środek ostatniego przedziału pomiaru
+      reduceMotion: !animate,
+      description: "Glob Ziemi ze zdjęć NASA: strona dzienna i nocna w chwili ostatniego pomiaru Kp oraz świecący pierścień owalu zorzy wokół bieguna geomagnetycznego. Zaznaczona Polska. Owal to przybliżenie, nie pomiar.",
+    });
+    if (g3) {
+      globe = g3;
+      is3d = true;
+      document.getElementById("now-globe-note").hidden = false;
+    }
+    if (!animate) { globe.setKp(current / 3); if (is3d) globe.skipIntro(); return; }
     const target = current / 3;
-    d3.select(globeEl).transition().duration(1600).ease(d3.easeCubicOut)
-      .tween("kp", () => (t) => globe.setKp(target * t));
+    d3.select(globeEl).transition().duration(2200).ease(d3.easeCubicOut)
+      .tween("kp", () => (t) => { globe.setKp(target * t); if (is3d) globe.intro(t); });
   });
 
   range.addEventListener("input", () => {
@@ -213,6 +231,7 @@ export async function setupNow(data, { intervalLabel, whenVisible, onResize, red
   });
   reset.addEventListener("click", () => show(last.k));
   onResize(globeEl, () => {
+    if (is3d) { globe.resize(); return; }
     globe = buildGlobe(globeEl, land);
     globe.setKp(current / 3);
   });

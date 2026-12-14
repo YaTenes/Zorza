@@ -139,6 +139,13 @@
     <p>Prawdziwy owal nie jest okręgiem: po stronie dziennej leży bliżej bieguna, a po nocnej dalej, i zmienia się
       z minuty na minutę. Pokazujemy go dla <strong>ostatniego zmierzonego Kp</strong> z GFZ, a strona aktualizuje się raz
       dziennie, więc nie jest to obraz „na żywo”.</p>
+    <p><strong>Glob 3D.</strong> Ziemię rysujemy własnym kodem WebGL, bez zewnętrznych bibliotek, ze zdjęć NASA:
+      Blue Marble: Next Generation (grudzień 2004) dla strony dziennej i Black Marble 2016 (światła miast) dla nocnej.
+      Granicę dnia i nocy wyznaczamy z <strong>przybliżonego</strong> położenia Słońca w środku ostatniego 3-godzinnego
+      przedziału pomiaru: deklinację liczymy prostym wzorem, a długość geograficzną z godziny UTC, bez tzw. równania czasu,
+      więc granica może być przesunięta o kilka stopni. Chmury, śnieg i pora roku na zdjęciu nie odpowiadają dniu pomiaru.
+      Delikatne falowanie owalu to wyłącznie efekt wizualny; przy włączonym ograniczeniu animacji w systemie go wyłączamy.
+      Gdy przeglądarka nie obsługuje WebGL, pokazujemy płaską wersję globu.</p>
 
     <h2>Paski Słońca 1932–dziś</h2>
     <p>Kolor każdego paska to <strong>średni Kp</strong> ze wszystkich 3-godzinnych wartości w danym roku, z pliku GFZ
@@ -157,7 +164,12 @@
       <li>Kod strony i skryptów – licencja MIT. Nie obejmuje ona danych: prognozy NOAA pozostają w domenie publicznej, a wartości Kp z GFZ – na licencji CC BY 4.0.
         Najnowsze i oficjalne dane zawsze znajdziesz u źródła.</li>
       <li>Nie używamy liczby plam słonecznych (SN), która ma inną licencję (CC BY-NC).</li>
-      <li>Kontury lądów na globie: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, skala 1:110 mln (domena publiczna), uproszczone przez nas.</li>
+      <li>Zdjęcia Ziemi na globie 3D: NASA Earth Observatory –
+        <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">Blue Marble: Next Generation</a>
+        (Reto Stöckli, NASA Earth Observatory) i
+        <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Earth at Night / Black Marble 2016</a>
+        (domena publiczna), zmniejszone przez nas do 2048 × 1024 pikseli.</li>
+      <li>Kontury lądów na płaskiej wersji globu: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, skala 1:110 mln (domena publiczna), uproszczone przez nas.</li>
       <li>D3.js – licencja ISC (<a href="vendor/d3-LICENSE.txt">tekst licencji</a>).</li>
       <li>Czcionki Inter i Space Grotesk – SIL Open Font License 1.1
         (<a href="fonts/inter-OFL.txt">Inter</a>, <a href="fonts/space-grotesk-OFL.txt">Space Grotesk</a>).</li>
