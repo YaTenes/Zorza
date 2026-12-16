@@ -7,7 +7,7 @@ Codziennie zapisujemy prognozy indeksu Kp (aktywność geomagnetyczna) wydawane 
 NOAA Space Weather Prediction Center i porównujemy je z wartościami faktycznie zmierzonymi
 (oficjalny indeks Kp z GFZ Potsdam).
 
-Projekt jest w budowie.
+**Strona: https://yatenes.github.io/Zorza/**
 
 ## Jak to działa (w skrócie)
 
@@ -36,7 +36,7 @@ python scripts/fetch_forecasts.py --current --days 90   # prognozy NOAA (1 plik 
 python scripts/fetch_kp.py                              # pomiary Kp z GFZ
 python scripts/verify.py                                # porównanie + raport w terminalu
 python scripts/build_site_data.py                       # dane dla strony
-python -m unittest discover -s tests                    # testy parsera
+python -m unittest discover -s tests                    # testy parsera i obliczeń
 ```
 
 Podgląd strony:
@@ -50,7 +50,7 @@ Potem otwórz w przeglądarce adres http://localhost:8000
 
 ## Automatyczna aktualizacja
 
-`.github/workflows/update.yml` codziennie o 03:17 UTC pobiera nowe dane, przelicza je,
+`.github/workflows/update.yml` codziennie o 03:17 i 13:47 UTC (GitHub często uruchamia go później) pobiera nowe dane, przelicza je,
 zapisuje zmiany w repozytorium i publikuje folder `site/` na GitHub Pages.
 Jeśli pobranie się nie uda, stare dane zostają bez zmian, a strona pokazuje ostrzeżenie.
 
@@ -69,6 +69,7 @@ Jeśli pobranie się nie uda, stare dane zostają bez zmian, a strona pokazuje o
   prognozy NOAA są w domenie publicznej, a wartości Kp z GFZ są na licencji CC BY 4.0.
   Kto je stąd weźmie, musi podać źródło GFZ tak jak powyżej.
   Najnowsze i oficjalne dane zawsze są u źródła (NOAA SWPC, GFZ).
+- **Zdjęcia Ziemi** (`site/img/`): NASA Earth Observatory, Blue Marble i Black Marble (domena publiczna). Kontury lądów: Natural Earth (domena publiczna).
 - **D3.js** (`site/vendor/`): licencja ISC. **Czcionki** Inter i Space Grotesk (`site/fonts/`): SIL Open Font License 1.1.
 
 ## Prywatność

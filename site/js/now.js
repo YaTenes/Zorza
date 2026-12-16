@@ -29,7 +29,7 @@ export function kpSymbol(k3) {
 const kpBoth = (k3) => `${kpSymbol(k3)} (${nf2.format(k3 / 3)})`;
 
 function level(k3) {
-  if (k3 >= 26) return { text: "burza ekstremalna (G5)", cls: "storm" };
+  if (k3 >= 27) return { text: "burza ekstremalna (G5)", cls: "storm" };
   if (k3 >= 23) return { text: "burza bardzo silna (G4)", cls: "storm" };
   if (k3 >= 20) return { text: "burza silna (G3)", cls: "storm" };
   if (k3 >= 17) return { text: "burza umiarkowana (G2)", cls: "storm" };
