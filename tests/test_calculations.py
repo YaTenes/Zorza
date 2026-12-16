@@ -139,6 +139,20 @@ class BuildPairs(unittest.TestCase):
                          (2, 8.33, 8.67, "nowcast"))
 
 
+class LoadForecasts(unittest.TestCase):
+    """Archiwum NOAA raz podało pod datą 2022-05-23 prognozę z dnia poprzedniego."""
+
+    def test_file_with_another_days_forecast_is_skipped(self):
+        content = (FIX / "202405100030three_day_forecast.txt").read_bytes()
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp)
+            (folder / "202405100030three_day_forecast.txt").write_bytes(content)
+            (folder / "202405110030three_day_forecast.txt").write_bytes(content)  # ta sama treść pod złą datą
+            with mock.patch("builtins.print"):  # bez ostrzeżenia w wynikach testów
+                records = verify.load_forecasts(folder)
+        self.assertEqual(len(records), 23)
+
+
 class GfzFile(unittest.TestCase):
     def test_reads_values_source_and_skips_gaps(self):
         # Wiersze w układzie GFZ: YYYY MM DD hh.h hh._m days days_m Kp ap D
@@ -160,6 +174,10 @@ class GfzFile(unittest.TestCase):
 class SharedRules(unittest.TestCase):
     def test_same_thresholds_in_both_scripts(self):
         self.assertEqual((fetch_kp.STORM_KP, fetch_kp.AURORA_PL_KP), (STORM, AURORA))
+
+    def test_rounding_for_site_does_not_change_percentages(self):
+        # 71 z 241 to 29,46%: po skróceniu do trzech miejsc strona pokazałaby 30%
+        self.assertEqual(f"{build_site_data.rounded(71 / 241):.0%}", "29%")
 
     def test_site_encoding_keeps_every_kp_level(self):
         for k in range(28):  # Kp od 0 do 9 co 1/3, zapisany na stronie jako Kp × 3

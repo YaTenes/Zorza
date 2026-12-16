@@ -37,8 +37,9 @@ def thirds(kp: float) -> int:
     return round(kp * 3)
 
 
-def rounded(obj, digits=3):
-    """Zaokrągla wszystkie liczby zmiennoprzecinkowe – mniejszy plik, czytelniejsze liczby."""
+def rounded(obj, digits=6):
+    """Zaokrągla wszystkie liczby zmiennoprzecinkowe – mniejszy plik, czytelniejsze liczby.
+    Sześć miejsc, bo strona zaokrągla jeszcze raz: 0,2946 skrócone do 0,295 pokazałoby się jako 30% zamiast 29%."""
     if isinstance(obj, float):
         return round(obj, digits)
     if isinstance(obj, dict):

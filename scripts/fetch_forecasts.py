@@ -30,6 +30,8 @@ MISSING = CACHE / "missing.txt"
 ARCHIVE = "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/3day_forecast/"
 # Bieżąca prognoza prosto z SWPC – archiwum dostaje ją z ok. jednodniowym opóźnieniem.
 CURRENT = "https://services.swpc.noaa.gov/text/3-day-forecast.txt"
+# Archiwum miewa kilka dni opóźnienia, więc dopiero po tylu dniach uznajemy brak za trwały.
+GIVE_UP_AFTER_DAYS = 14
 CRAWL_DELAY = 60  # sekund, zgodnie z robots.txt serwera www.ngdc.noaa.gov
 USER_AGENT = "kp-forecast-verification/0.1 (python urllib)"
 
@@ -136,8 +138,8 @@ def main() -> int:
         first = False
 
     def remember_missing(day: dt.date) -> None:
-        # Dzisiejszego / wczorajszego pliku może jeszcze nie być w archiwum – tych nie zapamiętujemy jako brak.
-        if (today - day).days > 3:
+        # Świeżego pliku może jeszcze nie być w archiwum – takiego dnia nie zapamiętujemy jako brak.
+        if (today - day).days > GIVE_UP_AFTER_DAYS:
             with MISSING.open("a", encoding="utf-8") as fh:
                 fh.write(file_name(day) + "\n")
 

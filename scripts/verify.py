@@ -46,11 +46,17 @@ def load_observed() -> dict:
     return obs
 
 
-def load_forecasts() -> list:
+def load_forecasts(folder: pathlib.Path = FORECASTS) -> list:
     records, bad = [], []
-    for path in sorted(FORECASTS.rglob("*0030three_day_forecast.txt")):
+    for path in sorted(folder.rglob("*0030three_day_forecast.txt")):
         try:
-            records.extend(true_forecasts(parse_file(path)))
+            parsed = parse_file(path)
+            # W archiwum zdarza się plik z prognozą z innego dnia (np. 2022-05-23 zawierał wydanie z 22 maja).
+            # Bez tego sprawdzenia ta sama prognoza liczyłaby się dwa razy.
+            issued = f"{parsed[0].issue_time:%Y%m%d}"
+            if issued != path.name[:8]:
+                raise ForecastFormatError(f"w środku jest prognoza wydana {issued}")
+            records.extend(true_forecasts(parsed))
         except ForecastFormatError as err:
             bad.append(f"{path.name}: {err}")
     for msg in bad:

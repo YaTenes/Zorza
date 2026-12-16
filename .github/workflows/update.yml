@@ -48,7 +48,8 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Pobranie prognoz NOAA (bieżąca + brakujące z archiwum)
-        run: python scripts/fetch_forecasts.py --current --days 7
+        # 30 dni wstecz: po dłuższej przerwie automat sam nadrobi zaległości (dni, które już mamy, pomija).
+        run: python scripts/fetch_forecasts.py --current --days 30
 
       - name: Pobranie Kp z GFZ
         run: python scripts/fetch_kp.py
