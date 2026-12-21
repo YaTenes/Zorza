@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-20T09:19Z",
+  "generated_at": "2026-12-21T10:28Z",
   "period": {
     "first_issue": "2022-03-25",
-    "last_issue": "2026-12-19",
-    "forecasts": 1358,
-    "last_observed": "2026-12-19T21:00Z"
+    "last_issue": "2026-12-20",
+    "forecasts": 1359,
+    "last_observed": "2026-12-20T21:00Z"
   },
-  "nowcast_share": 0.0361275845488059,
+  "nowcast_share": 0.036837721827151004,
   "thresholds": {
     "storm": {
       "value": 4.67,
@@ -19,135 +19,135 @@
   },
   "by_lead_day": {
     "1": {
-      "n": 9491,
-      "mae": 1.1412485512590875,
-      "bias": 0.4753397955958276,
-      "within_1": 0.5984617005584237,
-      "over_by_more_than_1": 0.29227689389948375,
-      "under_by_more_than_1": 0.1092614055420925,
+      "n": 9498,
+      "mae": 1.1423383870288482,
+      "bias": 0.4769204042956412,
+      "within_1": 0.5980206359233523,
+      "over_by_more_than_1": 0.29279848389134555,
+      "under_by_more_than_1": 0.10918088018530217,
       "events_3h": {
         "storm": {
           "hits": 136,
-          "false_alarms": 509,
+          "false_alarms": 511,
           "misses": 329,
-          "correct_quiet": 8517,
+          "correct_quiet": 8522,
           "pod": 0.2924731182795699,
-          "far": 0.7891472868217054
+          "far": 0.7897990726429676
         },
         "aurora_pl": {
           "hits": 45,
           "false_alarms": 131,
           "misses": 124,
-          "correct_quiet": 9191,
+          "correct_quiet": 9198,
           "pod": 0.26627218934911245,
           "far": 0.7443181818181818
         }
       },
-      "days": 1358,
+      "days": 1359,
       "events_daily": {
         "storm": {
           "hits": 122,
-          "false_alarms": 222,
+          "false_alarms": 223,
           "misses": 92,
           "correct_quiet": 922,
           "pod": 0.5700934579439252,
-          "far": 0.6453488372093024
+          "far": 0.6463768115942029
         },
         "aurora_pl": {
           "hits": 34,
           "false_alarms": 64,
           "misses": 42,
-          "correct_quiet": 1218,
+          "correct_quiet": 1219,
           "pod": 0.4473684210526316,
           "far": 0.6530612244897959
         }
       }
     },
     "2": {
-      "n": 10856,
-      "mae": 1.1589710759027265,
-      "bias": 0.4000009211495947,
-      "within_1": 0.5903647752394989,
-      "over_by_more_than_1": 0.28288504053058217,
-      "under_by_more_than_1": 0.12675018422991893,
+      "n": 10864,
+      "mae": 1.1600202503681885,
+      "bias": 0.40160898379970544,
+      "within_1": 0.5899300441826215,
+      "over_by_more_than_1": 0.28341310751104565,
+      "under_by_more_than_1": 0.12665684830633284,
       "events_3h": {
         "storm": {
           "hits": 105,
-          "false_alarms": 439,
+          "false_alarms": 441,
           "misses": 440,
-          "correct_quiet": 9872,
+          "correct_quiet": 9878,
           "pod": 0.1926605504587156,
-          "far": 0.8069852941176471
+          "far": 0.8076923076923077
         },
         "aurora_pl": {
           "hits": 27,
           "false_alarms": 93,
           "misses": 164,
-          "correct_quiet": 10572,
+          "correct_quiet": 10580,
           "pod": 0.14136125654450263,
           "far": 0.775
         }
       },
-      "days": 1357,
+      "days": 1358,
       "events_daily": {
         "storm": {
           "hits": 99,
-          "false_alarms": 170,
+          "false_alarms": 171,
           "misses": 141,
           "correct_quiet": 947,
           "pod": 0.4125,
-          "far": 0.6319702602230484
+          "far": 0.6333333333333333
         },
         "aurora_pl": {
           "hits": 23,
           "false_alarms": 42,
           "misses": 61,
-          "correct_quiet": 1231,
+          "correct_quiet": 1232,
           "pod": 0.27380952380952384,
           "far": 0.6461538461538462
         }
       }
     },
     "3": {
-      "n": 10848,
-      "mae": 1.1336015855457227,
-      "bias": 0.26691648230088494,
-      "within_1": 0.599004424778761,
-      "over_by_more_than_1": 0.2547935103244838,
-      "under_by_more_than_1": 0.14620206489675516,
+      "n": 10856,
+      "mae": 1.1347310243183493,
+      "bias": 0.26862380250552687,
+      "within_1": 0.5986551215917465,
+      "over_by_more_than_1": 0.2552505526897568,
+      "under_by_more_than_1": 0.14609432571849668,
       "events_3h": {
         "storm": {
           "hits": 67,
-          "false_alarms": 261,
+          "false_alarms": 263,
           "misses": 481,
-          "correct_quiet": 10039,
+          "correct_quiet": 10045,
           "pod": 0.12226277372262774,
-          "far": 0.7957317073170732
+          "far": 0.796969696969697
         },
         "aurora_pl": {
           "hits": 9,
           "false_alarms": 38,
           "misses": 180,
-          "correct_quiet": 10621,
+          "correct_quiet": 10629,
           "pod": 0.047619047619047616,
           "far": 0.8085106382978723
         }
       },
-      "days": 1356,
+      "days": 1357,
       "events_daily": {
         "storm": {
           "hits": 71,
-          "false_alarms": 113,
+          "false_alarms": 114,
           "misses": 170,
           "correct_quiet": 1002,
           "pod": 0.2946058091286307,
-          "far": 0.6141304347826086
+          "far": 0.6162162162162163
         },
         "aurora_pl": {
           "hits": 10,
           "false_alarms": 26,
           "misses": 75,
-          "correct_quiet": 1245,
+          "correct_quiet": 1246,
           "pod": 0.11764705882352941,
           "far": 0.7222222222222222
         }
